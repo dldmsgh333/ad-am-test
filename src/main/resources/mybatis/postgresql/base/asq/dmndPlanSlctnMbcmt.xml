@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dmndPlanSlctnMbcmt">
+
+    <!-- Vo와 컬럼 매핑 -->
+    <resultMap id="DmndPlanSlctnMbcmtResultMap"
+               type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanSlctnMbcmtVo">
+        <id     property="dmndPlanSlctnMbcmtId" column="dmnd_plan_slctn_mbcmt_id"/>
+        <result property="userSn"                 column="user_sn"/>
+        <result property="userTeamSn"             column="user_team_sn"/>
+        <result property="dmndPlanSn"             column="dmnd_plan_sn"/>
+        <result property="regUserSn"              column="reg_user_sn"/>
+        <result property="regDt"                  column="reg_dt"/>
+        <result property="frstRegDt"              column="frst_reg_dt"/>
+        <result property="lastRegDt"              column="last_reg_dt"/>
+        <result property="frstRgtrId"             column="frst_rgtr_id"/>
+        <result property="lastRgtrId"             column="last_rgtr_id"/>
+    </resultMap>
+
+    <!-- 1. 단건 조회 -->
+    <select id="selectById"
+            parameterType="int"
+            resultMap="DmndPlanSlctnMbcmtResultMap">
+        SELECT *
+        FROM asq_dmnd_plan_slctn_mbcmt_d
+        WHERE dmnd_plan_slctn_mbcmt_id = #{dmndPlanSlctnMbcmtId}
+    </select>
+
+    <!-- 2. 등록 -->
+    <insert id="insert"
+            parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanSlctnMbcmtVo">
+        INSERT INTO asq_dmnd_plan_slctn_mbcmt_d (
+            user_sn,
+            user_team_sn,
+            dmnd_plan_sn,
+            reg_user_sn,
+            reg_dt,
+            frst_reg_dt,
+            last_reg_dt,
+            frst_rgtr_id,
+            last_rgtr_id
+        )
+        VALUES (
+            #{userSn},
+            #{userTeamSn},
+            #{dmndPlanSn},
+            #{regUserSn},
+            TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+            CURRENT_TIMESTAMP,
+            CURRENT_TIMESTAMP,
+            #{frstRgtrId},
+            #{lastRgtrId}
+        )
+    </insert>
+
+    <!-- 3. 수정 -->
+    <update id="update"
+            parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanSlctnMbcmtVo">
+        UPDATE asq_dmnd_plan_slctn_mbcmt_d
+        <set>
+            <if test="userSn != null">         user_sn         = #{userSn},</if>
+            <if test="userTeamSn != null">     user_team_sn    = #{userTeamSn},</if>
+            <if test="dmndPlanSn != null">     dmnd_plan_sn    = #{dmndPlanSn},</if>
+            <if test="regUserSn != null">      reg_user_sn     = #{regUserSn},</if>
+            last_reg_dt    = CURRENT_TIMESTAMP,
+            last_rgtr_id   = #{lastRgtrId}
+        </set>
+        WHERE dmnd_plan_slctn_mbcmt_id = #{dmndPlanSlctnMbcmtId}
+    </update>
+
+    <!-- 4. 삭제 -->
+    <delete id="delete" parameterType="int">
+        DELETE FROM asq_dmnd_plan_slctn_mbcmt_d
+        WHERE dmnd_plan_slctn_mbcmt_id = #{dmndPlanSlctnMbcmtId}
+    </delete>
+
+</mapper>

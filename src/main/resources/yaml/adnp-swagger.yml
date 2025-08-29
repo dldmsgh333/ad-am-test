@@ -1,0 +1,10 @@
+springdoc:
+  swagger-ui:
+    path: /swagger/swagger.html
+    tags-sorter: alpha
+    operations-sorter: method
+    show-actuator: true
+  api-docs:
+    path: /v3/api-docs
+  paths-to-match:
+    - ${spring.mvc.servlet.path}/api/**

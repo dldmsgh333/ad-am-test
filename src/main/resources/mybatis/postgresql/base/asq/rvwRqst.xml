@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="rvwRqst">
+
+  <resultMap id="RvwRqstResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwRqstVo">
+    <id     property="rvwRqstSn"       column="rvw_rqst_sn"/>
+    <id     property="dmndPlanSn"      column="dmnd_plan_sn"/>
+    <id     property="dmndRqstSn"      column="dmnd_rqst_sn"/>
+    <id     property="rvwCycl"         column="rvw_cycl"/>
+    <result property="rvwWholSttsCd"    column="rvw_whol_stts_cd"/>
+    <result property="delYn"            column="del_yn"/>
+    <result property="regUserSn"        column="reg_user_sn"/>
+    <result property="regDt"            column="reg_dt"/>
+    <result property="mdfcnUserSn"      column="mdfcn_user_sn"/>
+    <result property="mdfcnDt"          column="mdfcn_dt"/>
+    <result property="userIgiCycl"      column="user_igi_cycl"/>
+    <result property="frstRegDt"        column="frst_reg_dt"/>
+    <result property="lastRegDt"        column="last_reg_dt"/>
+    <result property="frstRgtrId"       column="frst_rgtr_id"/>
+    <result property="lastRgtrId"       column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwRqstVo"
+          resultMap="RvwRqstResultMap">
+    SELECT *
+      FROM asq_rvw_rqst_d
+     WHERE rvw_rqst_sn   = #{rvwRqstSn}
+       AND dmnd_plan_sn  = #{dmndPlanSn}
+       AND dmnd_rqst_sn  = #{dmndRqstSn}
+       AND rvw_cycl      = #{rvwCycl}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwRqstVo">
+    INSERT INTO asq_rvw_rqst_d (
+      rvw_rqst_sn,
+      dmnd_plan_sn,
+      dmnd_rqst_sn,
+      rvw_cycl,
+      rvw_whol_stts_cd,
+      del_yn,
+      reg_user_sn,
+      reg_dt,
+      mdfcn_user_sn,
+      mdfcn_dt,
+      user_igi_cycl,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{rvwRqstSn},
+      #{dmndPlanSn},
+      #{dmndRqstSn},
+      #{rvwCycl},
+      #{rvwWholSttsCd},
+      #{delYn},
+      #{regUserSn},
+      TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      #{mdfcnUserSn},
+      TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      #{userIgiCycl},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwRqstVo">
+    UPDATE asq_rvw_rqst_d
+    <set>
+      rvw_whol_stts_cd = #{rvwWholSttsCd},
+      del_yn           = #{delYn},
+      reg_user_sn      = #{regUserSn},
+      reg_dt           = TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      mdfcn_user_sn    = #{mdfcnUserSn},
+      mdfcn_dt         = TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      user_igi_cycl    = #{userIgiCycl},
+      last_reg_dt      = CURRENT_TIMESTAMP,
+      last_rgtr_id     = #{lastRgtrId}
+    </set>
+    WHERE rvw_rqst_sn   = #{rvwRqstSn}
+      AND dmnd_plan_sn  = #{dmndPlanSn}
+      AND dmnd_rqst_sn  = #{dmndRqstSn}
+      AND rvw_cycl      = #{rvwCycl}
+  </update>
+
+  <delete id="delete"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwRqstVo">
+    DELETE FROM asq_rvw_rqst_d
+     WHERE rvw_rqst_sn   = #{rvwRqstSn}
+       AND dmnd_plan_sn  = #{dmndPlanSn}
+       AND dmnd_rqst_sn  = #{dmndRqstSn}
+       AND rvw_cycl      = #{rvwCycl}
+  </delete>
+</mapper>

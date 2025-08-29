@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dmndRqst">
+
+  <resultMap id="DmndRqstResultMap" type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndRqstVo">
+    <id  property="dmndRqstSn"               column="dmnd_rqst_sn"/>
+    <result property="dmndPlanSn"             column="dmnd_plan_sn"/>
+    <result property="userSn"                 column="user_sn"/>
+    <result property="sbjctCd"                column="sbjct_cd"/>
+    <result property="rlmCd"                  column="rlm_cd"/>
+    <result property="qitemSeCd"              column="qitem_se_cd"/>
+    <result property="stdntRctnTypeCd"        column="stdnt_rctn_type_cd"/>
+    <result property="dataSrchTypeCd"         column="data_srch_type_cd"/>
+    <result property="cpblLclsfCd"            column="cpbl_lclsf_cd"/>
+    <result property="cpblMclsfCd"            column="cpbl_mclsf_cd"/>
+    <result property="cntxtCd"                column="cntxt_cd"/>
+    <result property="sccsCrtrCd"             column="sccs_crtr_cd"/>
+    <result property="evlCrtrCd"              column="evl_crtr_cd"/>
+    <result property="upDmndRqstSn"           column="up_dmnd_rqst_sn"/>
+    <result property="delYn"                  column="del_yn"/>
+    <result property="rmrkCn"                 column="rmrk_cn"/>
+    <result property="regUserSn"              column="reg_user_sn"/>
+    <result property="regDt"                  column="reg_dt"/>
+    <result property="mdfcnUserSn"            column="mdfcn_user_sn"/>
+    <result property="mdfcnDt"                column="mdfcn_dt"/>
+    <result property="dmndPlanSlctnMbcmtSn"   column="dmnd_plan_slctn_mbcmt_sn"/>
+    <result property="frstRegDt"              column="frst_reg_dt"/>
+    <result property="lastRegDt"              column="last_reg_dt"/>
+    <result property="frstRgtrId"             column="frst_rgtr_id"/>
+    <result property="lastRgtrId"             column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById" parameterType="int" resultMap="DmndRqstResultMap">
+    SELECT * FROM asq_dmnd_rqst_d WHERE dmnd_rqst_sn = #{dmndRqstSn}
+  </select>
+
+  <insert id="insert" parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndRqstVo">
+    INSERT INTO asq_dmnd_rqst_d (
+      dmnd_rqst_sn, dmnd_plan_sn, user_sn, sbjct_cd, rlm_cd, qitem_se_cd,
+      stdnt_rctn_type_cd, data_srch_type_cd, cpbl_lclsf_cd, cpbl_mclsf_cd,
+      cntxt_cd, sccs_crtr_cd, evl_crtr_cd, up_dmnd_rqst_sn, del_yn, rmrk_cn,
+      reg_user_sn, reg_dt, mdfcn_user_sn, mdfcn_dt, dmnd_plan_slctn_mbcmt_sn,
+      frst_reg_dt, last_reg_dt, frst_rgtr_id, last_rgtr_id
+    ) VALUES (
+      #{dmndRqstSn}, #{dmndPlanSn}, #{userSn}, #{sbjctCd}, #{rlmCd}, #{qitemSeCd},
+      #{stdntRctnTypeCd}, #{dataSrchTypeCd}, #{cpblLclsfCd}, #{cpblMclsfCd},
+      #{cntxtCd}, #{sccsCrtrCd}, #{evlCrtrCd}, #{upDmndRqstSn}, #{delYn}, #{rmrkCn},
+      #{regUserSn}, #{regDt}, #{mdfcnUserSn}, #{mdfcnDt}, #{dmndPlanSlctnMbcmtSn},
+      CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, #{frstRgtrId}, #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update" parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndRqstVo">
+    UPDATE asq_dmnd_rqst_d
+    <set>
+      mdfcn_user_sn           = #{mdfcnUserSn},
+      mdfcn_dt                = TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      last_reg_dt             = CURRENT_TIMESTAMP,
+      last_rgtr_id            = #{lastRgtrId},
+      <if test="dmndPlanSn != null">                dmnd_plan_sn = #{dmndPlanSn},</if>
+      <if test="userSn != null">                    user_sn = #{userSn},</if>
+      <if test="sbjctCd != null">                   sbjct_cd = #{sbjctCd},</if>
+      <!-- 이하 생략… 필요에 따라 나머지 필드 추가 -->
+    </set>
+    WHERE dmnd_rqst_sn = #{dmndRqstSn}
+  </update>
+
+  <delete id="delete" parameterType="int">
+    DELETE FROM asq_dmnd_rqst_d WHERE dmnd_rqst_sn = #{dmndRqstSn}
+  </delete>
+
+</mapper>

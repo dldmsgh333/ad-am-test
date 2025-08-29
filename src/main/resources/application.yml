@@ -1,0 +1,48 @@
+server:
+  port: 8907
+
+spring:
+  application:
+    name: ad-am-test-bank
+  profiles:
+    default: local
+  config:
+    import:
+      - classpath:/yaml/adnp-default.yml
+      - classpath:/yaml/adnp-security.yml
+      - classpath:/yaml/adnp-feign.yml
+      - classpath:/yaml/adnp-swagger.yml
+  main:
+    allow-bean-definition-overriding: true
+  mvc:
+    servlet:
+      path: /
+  cache: # local cache
+    specs:
+      sample: maximumSize=500,expireAfterWrite=5m
+      users: maximumSize=1000,expireAfterWrite=10m
+      default: maximumSize=100,expireAfterWrite=1m
+  redis:
+    specs:
+      default: 30m  # 기본 만료 시간 (TTL).
+      sample: 10m
+      users: 1h  # 'users' 캐시는 1시간으로 설정
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      namespace: "kice-redis"
+
+info:
+  app:
+    name: '@project.name@' # build.gradle의 <name> 값
+    description: '@project.description@' # build.gradle의 <description> 값
+    version: '@project.version@' # build.gradle의 <version> 값
+    build-timestamp: '@maven.build.timestamp@'
+  contact:
+    name: "Dev Team"
+    email: "dev@example.com"
+
+logging:
+  level:
+    org.springframework.boot.autoconfigure: WARN

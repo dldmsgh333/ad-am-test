@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="rvwChckSetArtcl">
+
+  <resultMap id="RvwChckSetArtclResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwChckSetArtclVo">
+    <id     property="rvwChckSetId"    column="rvw_chck_set_id"/>
+    <id     property="seq"             column="seq"/>
+    <result property="rvwChckArtclId"  column="rvw_chck_artcl_id"/>
+    <result property="verCnt"          column="ver_cnt"/>
+    <result property="frstRegDt"       column="frst_reg_dt"/>
+    <result property="lastRegDt"       column="last_reg_dt"/>
+    <result property="frstRgtrId"      column="frst_rgtr_id"/>
+    <result property="lastRgtrId"      column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwChckSetArtclVo"
+          resultMap="RvwChckSetArtclResultMap">
+    SELECT *
+      FROM asq_rvw_chck_set_artcl_d
+     WHERE rvw_chck_set_id = #{rvwChckSetId}
+       AND seq             = #{seq}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwChckSetArtclVo">
+    INSERT INTO asq_rvw_chck_set_artcl_d (
+      rvw_chck_set_id,
+      seq,
+      rvw_chck_artcl_id,
+      ver_cnt,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{rvwChckSetId},
+      #{seq},
+      #{rvwChckArtclId},
+      #{verCnt},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwChckSetArtclVo">
+    UPDATE asq_rvw_chck_set_artcl_d
+    <set>
+      rvw_chck_artcl_id = #{rvwChckArtclId},
+      ver_cnt           = #{verCnt},
+      last_reg_dt       = CURRENT_TIMESTAMP,
+      last_rgtr_id      = #{lastRgtrId}
+    </set>
+    WHERE rvw_chck_set_id = #{rvwChckSetId}
+      AND seq             = #{seq}
+  </update>
+
+  <delete id="delete"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwChckSetArtclVo">
+    DELETE FROM asq_rvw_chck_set_artcl_d
+     WHERE rvw_chck_set_id = #{rvwChckSetId}
+       AND seq             = #{seq}
+  </delete>
+</mapper>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="tsppRvwCrtr">
+
+  <resultMap id="TsppRvwCrtrResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asi.vo.TsppRvwCrtrVo">
+    <id     property="rvwCrtrSn"       column="rvw_crtr_sn"/>
+    <result property="rvwCrtrNm"       column="rvw_crtr_nm"/>
+    <result property="tsppTypeCnt"     column="tspp_type_cnt"/>
+    <result property="lwrComQitemCnt"  column="lwr_com_qitem_cnt"/>
+    <result property="tqitmc"          column="tqitmc"/>
+    <result property="tsppDmndRqstSn"  column="tspp_dmnd_rqst_sn"/>
+    <result property="regUserSn"       column="reg_user_sn"/>
+    <result property="regDt"           column="reg_dt"/>
+    <result property="mdfcnUserSn"     column="mdfcn_user_sn"/>
+    <result property="mdfcnDt"         column="mdfcn_dt"/>
+    <result property="scyr"            column="scyr"/>
+    <result property="smstNm"          column="smst_nm"/>
+    <result property="qitemExclYn"     column="qitem_excl_yn"/>
+    <result property="frstRegDt"       column="frst_reg_dt"/>
+    <result property="lastRegDt"       column="last_reg_dt"/>
+    <result property="frstRgtrId"      column="frst_rgtr_id"/>
+    <result property="lastRgtrId"      column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="int"
+          resultMap="TsppRvwCrtrResultMap">
+    SELECT * 
+      FROM asi_tspp_rvw_crtr_d
+     WHERE rvw_crtr_sn = #{rvwCrtrSn}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.TsppRvwCrtrVo">
+    INSERT INTO asi_tspp_rvw_crtr_d
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="rvwCrtrSn != null">rvw_crtr_sn,</if>
+      <if test="rvwCrtrNm != null">rvw_crtr_nm,</if>
+      <if test="tsppTypeCnt != null">tspp_type_cnt,</if>
+      <if test="lwrComQitemCnt != null">lwr_com_qitem_cnt,</if>
+      <if test="tqitmc != null">tqitmc,</if>
+      <if test="tsppDmndRqstSn != null">tspp_dmnd_rqst_sn,</if>
+      <if test="regUserSn != null">reg_user_sn,</if>
+      <if test="regDt != null">reg_dt,</if>
+      <if test="mdfcnUserSn != null">mdfcn_user_sn,</if>
+      <if test="mdfcnDt != null">mdfcn_dt,</if>
+      <if test="scyr != null">scyr,</if>
+      <if test="smstNm != null">smst_nm,</if>
+      <if test="qitemExclYn != null">qitem_excl_yn,</if>
+      <if test="frstRegDt != null">frst_reg_dt,</if>
+      <if test="lastRegDt != null">last_reg_dt,</if>
+      <if test="frstRgtrId != null">frst_rgtr_id,</if>
+      <if test="lastRgtrId != null">last_rgtr_id,</if>
+    </trim>
+    <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+      <if test="rvwCrtrSn != null">#{rvwCrtrSn},</if>
+      <if test="rvwCrtrNm != null">#{rvwCrtrNm},</if>
+      <if test="tsppTypeCnt != null">#{tsppTypeCnt},</if>
+      <if test="lwrComQitemCnt != null">#{lwrComQitemCnt},</if>
+      <if test="tqitmc != null">#{tqitmc},</if>
+      <if test="tsppDmndRqstSn != null">#{tsppDmndRqstSn},</if>
+      <if test="regUserSn != null">#{regUserSn},</if>
+      <if test="regDt != null">#{regDt},</if>
+      <if test="mdfcnUserSn != null">#{mdfcnUserSn},</if>
+      <if test="mdfcnDt != null">#{mdfcnDt},</if>
+      <if test="scyr != null">#{scyr},</if>
+      <if test="smstNm != null">#{smstNm},</if>
+      <if test="qitemExclYn != null">#{qitemExclYn},</if>
+      <if test="frstRegDt != null">#{frstRegDt}::timestamp,</if>
+      <if test="lastRegDt != null">#{lastRegDt}::timestamp,</if>
+      <if test="frstRgtrId != null">#{frstRgtrId},</if>
+      <if test="lastRgtrId != null">#{lastRgtrId},</if>
+    </trim>
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.TsppRvwCrtrVo">
+    UPDATE asi_tspp_rvw_crtr_d
+    <set>
+      <if test="rvwCrtrNm != null">rvw_crtr_nm = #{rvwCrtrNm},</if>
+      <if test="tsppTypeCnt != null">tspp_type_cnt = #{tsppTypeCnt},</if>
+      <if test="lwrComQitemCnt != null">lwr_com_qitem_cnt = #{lwrComQitemCnt},</if>
+      <if test="tqitmc != null">tqitmc = #{tqitmc},</if>
+      <if test="tsppDmndRqstSn != null">tspp_dmnd_rqst_sn = #{tsppDmndRqstSn},</if>
+      <if test="regUserSn != null">reg_user_sn = #{regUserSn},</if>
+      <if test="regDt != null">reg_dt = #{regDt},</if>
+      <if test="mdfcnUserSn != null">mdfcn_user_sn = #{mdfcnUserSn},</if>
+      <if test="mdfcnDt != null">mdfcn_dt = #{mdfcnDt},</if>
+      <if test="scyr != null">scyr = #{scyr},</if>
+      <if test="smstNm != null">smst_nm = #{smstNm},</if>
+      <if test="qitemExclYn != null">qitem_excl_yn = #{qitemExclYn},</if>
+      <if test="lastRegDt != null">last_reg_dt = #{lastRegDt}::timestamp,</if>
+      <if test="lastRgtrId != null">last_rgtr_id = #{lastRgtrId},</if>
+    </set>
+    WHERE rvw_crtr_sn = #{rvwCrtrSn}
+  </update>
+
+  <delete id="delete"
+          parameterType="int">
+    DELETE FROM asi_tspp_rvw_crtr_d
+     WHERE rvw_crtr_sn = #{rvwCrtrSn}
+  </delete>
+</mapper>

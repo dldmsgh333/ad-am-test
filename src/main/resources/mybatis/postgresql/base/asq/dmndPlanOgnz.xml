@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="dmndPlanOgnz">
+
+	<resultMap id="DmndPlanOgnzResultMap"
+		type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanOgnzVo">
+		<result property="dmndPlanId" column="dmnd_plan_id" />
+		<result property="userGroupId" column="user_group_id" />
+		<result property="orgzNo" column="orgz_no" />
+		<result property="upOrgzNo" column="up_orgz_no" />
+		<result property="orgzStp" column="orgz_stp" />
+		<result property="orgzStpSeq" column="orgz_stp_seq" />
+		<result property="orgzNm" column="orgz_nm" />
+		<result property="aprvTrgtYn" column="aprv_trgt_yn" />
+		<result property="frstRgtrId" column="frst_rgtr_id" />
+		<result property="frstRegDt" column="frst_reg_dt" />
+		<result property="lastRgtrId" column="last_rgtr_id" />
+		<result property="lastRegDt" column="last_reg_dt" />
+	</resultMap>
+
+	<!-- 복합키 조회: (dmnd_plan_id, user_group_id, orgz_no) -->
+	<select id="selectByPk"
+		parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanOgnzVo"
+		resultMap="DmndPlanOgnzResultMap">
+		SELECT dmnd_plan_id, user_group_id, orgz_no, up_orgz_no, orgz_stp,
+		orgz_stp_seq, orgz_nm, aprv_trgt_yn,
+		frst_rgtr_id, frst_reg_dt, last_rgtr_id, last_reg_dt
+		FROM asq_dmnd_plan_ognz_d
+		WHERE dmnd_plan_id = #{dmndPlanId}
+		AND user_group_id = #{userGroupId}
+		AND orgz_no = #{orgzNo}
+	</select>
+
+	<!-- 계획아이디 기준 목록 -->
+	<select id="selectListByPlanId" parameterType="string"
+		resultMap="DmndPlanOgnzResultMap">
+		SELECT dmnd_plan_id, user_group_id, orgz_no, up_orgz_no, orgz_stp,
+		orgz_stp_seq, orgz_nm, aprv_trgt_yn,
+		frst_rgtr_id, frst_reg_dt, last_rgtr_id, last_reg_dt
+		FROM asq_dmnd_plan_ognz_d
+		WHERE dmnd_plan_id = #{dmndPlanId}
+		ORDER BY user_group_id, orgz_stp, orgz_stp_seq, orgz_no
+	</select>
+
+	<!-- 등록 -->
+	<insert id="insert"
+		parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanOgnzVo">
+		INSERT INTO asq_dmnd_plan_ognz_d (
+			dmnd_plan_id, user_group_id, orgz_no, up_orgz_no, orgz_stp, orgz_stp_seq,
+			orgz_nm, aprv_trgt_yn, frst_rgtr_id, frst_reg_dt, last_rgtr_id, last_reg_dt
+		) VALUES (
+			#{dmndPlanId}, #{userGroupId},
+			#{orgzNo, jdbcType=BIGINT}, #{upOrgzNo, jdbcType=BIGINT},
+			#{orgzStp, jdbcType=BIGINT}, #{orgzStpSeq, jdbcType=BIGINT},
+			#{orgzNm}, #{aprvTrgtYn},
+			COALESCE(#{frstRgtrId}, 'SYSTEM'),
+			NOW(),
+			COALESCE(#{lastRgtrId}, 'SYSTEM'),
+			NOW()
+		)
+	</insert>
+
+	<insert id="batchInsert" parameterType="java.util.List">
+		INSERT INTO asq_dmnd_plan_ognz_d (
+			dmnd_plan_id, user_group_id, orgz_no, up_orgz_no, orgz_stp, orgz_stp_seq,
+			orgz_nm, aprv_trgt_yn, frst_rgtr_id, frst_reg_dt, last_rgtr_id, last_reg_dt
+		) VALUES
+		<foreach collection="list" item="item" separator=",">
+		 (
+			#{item.dmndPlanId}, #{item.userGroupId},
+			#{item.orgzNo, jdbcType=BIGINT}, #{item.upOrgzNo, jdbcType=BIGINT},
+			#{item.orgzStp, jdbcType=BIGINT}, #{item.orgzStpSeq, jdbcType=BIGINT},
+			#{item.orgzNm}, #{item.aprvTrgtYn},
+			COALESCE(#{item.frstRgtrId}, 'SYSTEM'),
+			NOW(),
+			COALESCE(#{item.lastRgtrId}, 'SYSTEM'),
+			NOW()
+		)
+		</foreach>
+	</insert>
+
+	<!-- 수정: 키는 고정, 변경 컬럼만 갱신 -->
+	<update id="update"
+		parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanOgnzVo">
+		UPDATE asq_dmnd_plan_ognz_d
+		<set>
+			<if test="upOrgzNo != null">
+				up_orgz_no = #{upOrgzNo, jdbcType=BIGINT},
+			</if>
+			<if test="orgzStp != null">
+				orgz_stp = #{orgzStp, jdbcType=BIGINT},
+			</if>
+			<if test="orgzStpSeq != null">
+				orgz_stp_seq = #{orgzStpSeq, jdbcType=BIGINT},
+			</if>
+			<if test="orgzNm != null">orgz_nm = #{orgzNm},</if>
+			<if test="aprvTrgtYn != null">aprv_trgt_yn = #{aprvTrgtYn},</if>
+			<if test="frstRgtrId != null">frst_rgtr_id = #{frstRgtrId},</if>
+			last_rgtr_id = #{lastRgtrId},
+			last_reg_dt = COALESCE(#{lastRegDt, jdbcType=TIMESTAMP}, CURRENT_TIMESTAMP)
+		</set>
+		WHERE dmnd_plan_id = #{dmndPlanId}
+		AND user_group_id = #{userGroupId}
+		AND orgz_no = #{orgzNo, jdbcType=BIGINT}
+	</update>
+
+	<!-- 복합키 삭제 -->
+	<delete id="deleteByPk"
+		parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanOgnzVo">
+		DELETE FROM asq_dmnd_plan_ognz_d
+		WHERE dmnd_plan_id = #{dmndPlanId}
+		AND user_group_id = #{userGroupId}
+		AND orgz_no = #{orgzNo, jdbcType=BIGINT}
+	</delete>
+
+	<!-- 계획아이디 기준 일괄 삭제 -->
+	<delete id="deleteByPlanId" parameterType="string">
+		DELETE FROM asq_dmnd_plan_ognz_d
+		WHERE dmnd_plan_id = #{dmndPlanId}
+	</delete>
+
+</mapper>

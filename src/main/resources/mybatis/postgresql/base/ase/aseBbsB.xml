@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="aseBbsB">
+
+	<resultMap id="AseBbsResultMap" type="kr.re.kice.adnp.ad.am.base.domain.ase.bbs.vo.AseBbsBVo">
+		<id    property="bbsSn"           column="bbs_sn"/>
+		<result property="bbsNm"           column="bbs_nm"/>
+		<result property="bbsExpln"        column="bbs_expln"/>
+		<result property="useYn"           column="use_yn"/>
+		<result property="delYn"           column="del_yn"/>
+		<!-- 이하 생략: 나머지 컬럼도 동일 패턴으로 매핑 -->
+		<result property="frstRegDt"       column="frst_reg_dt"/>
+		<result property="lastRegDt"       column="last_reg_dt"/>
+	</resultMap>
+
+	<select id="selectById" parameterType="int" resultType="CHashMap">
+		SELECT *
+		  FROM ase_bbs_b
+		 WHERE bbs_sn = #{bbsSn}
+	</select>
+
+	<insert id="insert" parameterType="kr.re.kice.adnp.ad.am.base.domain.ase.bbs.vo.AseBbsBVo"
+	        useGeneratedKeys="true" keyProperty="bbsSn">
+	  INSERT INTO ase_bbs_b (
+	    bbs_sn, bbs_nm, bbs_expln, use_yn, del_yn, list_use_yn, list_cn_use_yn, list_cn_whol_yn, list_img_use_yn,
+	    atfl_use_yn, atfl_cnt, atfl_sz, new_ntfc_use_yn, rgtr_nm_expsr_yn, reg_user_id_expsr_yn, cmnt_use_yn,
+	    pstat_html_use_yn, rdng_prm_yn, com_yn, prd_use_yn, upend_ntc_use_yn, srvy_clsf_use_yn, ans_use_yn,
+	    ans_prm_cnt, ans_list_use_yn, trgt_dsgn_yn, trgt_drng_dsgn_yn, mscrn_expsr_yn, lctr_lnkg_yn,
+	    rls_stng_yn, prcs_stng_yn, test_se_stng_yn, reg_user_sn, reg_dt, last_mdfcn_user_sn, last_mdfcn_dt,
+	    yr_use_yn, trgt_ogdp_dsgn_yn, rel_sn, rel_nm, rel_cycl, up_clsf_use_yn, trgt_drng_dsgn_dtl_yn,
+	    frst_rgtr_id, frst_reg_dt, last_rgtr_id, last_reg_dt
+	  ) VALUES (
+	    #{bbsSn}, #{bbsNm}, #{bbsExpln}, #{useYn}, #{delYn}, #{listUseYn}, #{listCnUseYn}, #{listCnWholYn}, #{listImgUseYn},
+	    #{atflUseYn}, #{atflCnt}, #{atflSz}, #{newNtfcUseYn}, #{rgtrNmExpsrYn}, #{regUserIdExpsrYn}, #{cmntUseYn},
+	    #{pstatHtmlUseYn}, #{rdngPrmYn}, #{comYn}, #{prdUseYn}, #{upendNtcUseYn}, #{srvyClsfUseYn}, #{ansUseYn},
+	    #{ansPrmCnt}, #{ansListUseYn}, #{trgtDsgnYn}, #{trgtDrngDsgnYn}, #{mscrnExpsrYn}, #{lctrLnkgYn},
+	    #{rlsStngYn}, #{prcsStngYn}, #{testSeStngYn}, #{regUserSn}, #{regDt}, #{lastMdfcnUserSn}, #{lastMdfcnDt},
+	    #{yrUseYn}, #{trgtOgdpDsgnYn}, #{relSn}, #{relNm}, #{relCycl}, #{upClsfUseYn}, #{trgtDrngDsgnDtlYn},
+	    #{frstRgtrId}, #{frstRegDt}, #{lastRgtrId}, #{lastRegDt}
+	  )
+	</insert>
+
+	<update id="update" parameterType="kr.re.kice.adnp.ad.am.base.domain.ase.bbs.vo.AseBbsBVo">
+		UPDATE ase_bbs_b
+		<set>
+			<if test="bbsNm != null">bbs_nm = #{bbsNm},</if>
+			<if test="bbsExpln != null">bbs_expln = #{bbsExpln},</if>
+			<if test="useYn != null">use_yn = #{useYn},</if>
+			<if test="delYn != null">del_yn = #{delYn},</if>
+			<if test="listUseYn != null">list_use_yn = #{listUseYn},</if>
+			<if test="listCnUseYn != null">list_cn_use_yn = #{listCnUseYn},</if>
+			<if test="listCnWholYn != null">list_cn_whol_yn = #{listCnWholYn},</if>
+			<if test="listImgUseYn != null">list_img_use_yn = #{listImgUseYn},</if>
+			<if test="atflUseYn != null">atfl_use_yn = #{atflUseYn},</if>
+			<if test="atflCnt != null">atfl_cnt = #{atflCnt},</if>
+			<if test="atflSz != null">atfl_sz = #{atflSz},</if>
+			<if test="newNtfcUseYn != null">new_ntfc_use_yn = #{newNtfcUseYn},</if>
+			<if test="rgtrNmExpsrYn != null">rgtr_nm_expsr_yn = #{rgtrNmExpsrYn},</if>
+			<if test="regUserIdExpsrYn != null">reg_user_id_expsr_yn = #{regUserIdExpsrYn},</if>
+			<if test="cmntUseYn != null">cmnt_use_yn = #{cmntUseYn},</if>
+			<if test="pstatHtmlUseYn != null">pstat_html_use_yn = #{pstatHtmlUseYn},</if>
+			<if test="rdngPrmYn != null">rdng_prm_yn = #{rdngPrmYn},</if>
+			<if test="comYn != null">com_yn = #{comYn},</if>
+			<if test="prdUseYn != null">prd_use_yn = #{prdUseYn},</if>
+			<if test="upendNtcUseYn != null">upend_ntc_use_yn = #{upendNtcUseYn},</if>
+			<if test="srvyClsfUseYn != null">srvy_clsf_use_yn = #{srvyClsfUseYn},</if>
+			<if test="ansUseYn != null">ans_use_yn = #{ansUseYn},</if>
+			<if test="ansPrmCnt != null">ans_prm_cnt = #{ansPrmCnt},</if>
+			<if test="ansListUseYn != null">ans_list_use_yn = #{ansListUseYn},</if>
+			<if test="trgtDsgnYn != null">trgt_dsgn_yn = #{trgtDsgnYn},</if>
+			<if test="trgtDrngDsgnYn != null">trgt_drng_dsgn_yn = #{trgtDrngDsgnYn},</if>
+			<if test="mscrnExpsrYn != null">mscrn_expsr_yn = #{mscrnExpsrYn},</if>
+			<if test="lctrLnkgYn != null">lctr_lnkg_yn = #{lctrLnkgYn},</if>
+			<if test="rlsStngYn != null">rls_stng_yn = #{rlsStngYn},</if>
+			<if test="prcsStngYn != null">prcs_stng_yn = #{prcsStngYn},</if>
+			<if test="testSeStngYn != null">test_se_stng_yn = #{testSeStngYn},</if>
+			<if test="regUserSn != null">reg_user_sn = #{regUserSn},</if>
+			<if test="regDt != null">reg_dt = #{regDt},</if>
+			<if test="lastMdfcnUserSn != null">last_mdfcn_user_sn = #{lastMdfcnUserSn},</if>
+			<if test="lastMdfcnDt != null">last_mdfcn_dt = #{lastMdfcnDt},</if>
+			<if test="yrUseYn != null">yr_use_yn = #{yrUseYn},</if>
+			<if test="trgtOgdpDsgnYn != null">trgt_ogdp_dsgn_yn = #{trgtOgdpDsgnYn},</if>
+			<if test="relSn != null">rel_sn = #{relSn},</if>
+			<if test="relNm != null">rel_nm = #{relNm},</if>
+			<if test="relCycl != null">rel_cycl = #{relCycl},</if>
+			<if test="upClsfUseYn != null">up_clsf_use_yn = #{upClsfUseYn},</if>
+			<if test="trgtDrngDsgnDtlYn != null">trgt_drng_dsgn_dtl_yn = #{trgtDrngDsgnDtlYn},</if>
+			<if test="frstRgtrId != null">frst_rgtr_id = #{frstRgtrId},</if>
+			<if test="frstRegDt != null">frst_reg_dt = #{frstRegDt},</if>
+			<if test="lastRgtrId != null">last_rgtr_id = #{lastRgtrId},</if>
+			<if test="lastRegDt != null">last_reg_dt = #{lastRegDt},</if>
+		</set>
+		WHERE bbs_sn = #{bbsSn}
+	</update>
+
+
+	<delete id="delete" parameterType="int">
+		DELETE FROM ase_bbs_b
+		 WHERE bbs_sn = #{bbsSn}
+	</delete>
+
+</mapper>

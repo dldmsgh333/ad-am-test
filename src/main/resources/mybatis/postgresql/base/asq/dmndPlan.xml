@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="dmndPlan">
+
+	<!-- ResultMap: asq_dmnd_plan_b ↔ DmndPlanVo -->
+	<resultMap id="DmndPlanResultMap"
+		type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanVo">
+		<id property="dmndPlanId" column="dmnd_plan_id" />
+		<result property="planTtl" column="plan_ttl" />
+		<result property="planSeCd" column="plan_se_cd" />
+		<result property="bgngDt" column="bgng_dt" />
+		<result property="endDt" column="end_dt" />
+		<result property="upDmndPlanId" column="up_dmnd_plan_id" />
+		<result property="clsfSystmVerId" column="clsf_systm_ver_id" />
+		<result property="planSttsCd" column="plan_stts_cd" />
+		<result property="delYn" column="del_yn" />
+		<result property="enfcSeCd" column="enfc_se_cd" />
+		<result property="enfcDtlSeCd" column="enfc_dtl_se_cd" />
+		<result property="mbcmtTypeCd" column="mbcmt_type_cd" />
+		<result property="rmrkCn" column="rmrk_cn" />
+		<result property="expsrYn" column="expsr_yn" />
+		<result property="qitemMngExpsrYn" column="qitem_mng_expsr_yn" />
+		<result property="aprvGroupNo" column="aprv_group_no" />
+		<result property="aprvYn" column="aprv_yn" />
+		<result property="frstRegDt" column="frst_reg_dt" />
+		<result property="lastRegDt" column="last_reg_dt" />
+		<result property="frstRgtrId" column="frst_rgtr_id" />
+		<result property="lastRgtrId" column="last_rgtr_id" />
+	</resultMap>
+
+	<!-- 단건 조회 -->
+	<select id="selectById" parameterType="string"
+		resultMap="DmndPlanResultMap">
+		SELECT
+			dmnd_plan_id,
+			plan_ttl,
+			plan_se_cd,
+			bgng_dt,
+			end_dt,
+			up_dmnd_plan_id,
+			clsf_systm_ver_id,
+			plan_stts_cd,
+			del_yn,
+			enfc_se_cd,
+			enfc_dtl_se_cd,
+			mbcmt_type_cd,
+			rmrk_cn,
+			expsr_yn,
+			qitem_mng_expsr_yn,
+			aprv_group_no,
+			aprv_yn,
+			frst_reg_dt,
+			last_reg_dt,
+			frst_rgtr_id,
+			last_rgtr_id
+		FROM asq_dmnd_plan_b
+		WHERE dmnd_plan_id = #{dmndPlanId}
+	</select>
+
+	<!-- 등록 -->
+	<insert id="insert"
+		parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanVo">
+		<selectKey keyProperty="dmndPlanId" resultType="string" order="BEFORE">
+      		SELECT TO_CHAR(CURRENT_DATE, 'YYYYMMDD') || 'DMP' ||LPAD(NEXTVAL('sq_asq_dmnd_plan_b_01')::text, 9, '0')
+    	</selectKey>
+		INSERT INTO asq_dmnd_plan_b (
+			dmnd_plan_id,
+			plan_ttl,
+			plan_se_cd,
+			bgng_dt,
+			end_dt,
+			up_dmnd_plan_id,
+			clsf_systm_ver_id,
+			plan_stts_cd,
+			del_yn,
+			enfc_se_cd,
+			enfc_dtl_se_cd,
+			mbcmt_type_cd,
+			rmrk_cn,
+			expsr_yn,
+			qitem_mng_expsr_yn,
+			aprv_group_no,
+			aprv_yn,
+			frst_reg_dt,
+			last_reg_dt,
+			frst_rgtr_id,
+			last_rgtr_id
+		) VALUES (
+			#{dmndPlanId},
+			#{planTtl},
+			#{planSeCd},
+			#{bgngDt},
+			#{endDt},
+			#{upDmndPlanId},
+			#{clsfSystmVerId},
+			#{planSttsCd},
+			COALESCE(#{delYn}, 'N'),
+			#{enfcSeCd},
+			#{enfcDtlSeCd},
+			#{mbcmtTypeCd},
+			#{rmrkCn},
+			COALESCE(#{expsrYn}, 'N'),
+			COALESCE(#{qitemMngExpsrYn}, 'N'),
+			#{aprvGroupNo, jdbcType=BIGINT},
+			COALESCE(#{aprvYn}, 'N'),
+			NOW(),
+			NOW(),
+			COALESCE(#{frstRgtrId}, 'SYSTEM'),
+			COALESCE(#{lastRgtrId}, 'SYSTEM')
+		)
+	</insert>
+
+	<!-- 수정 -->
+	<update id="update"
+		parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanVo">
+		UPDATE asq_dmnd_plan_b
+		<set>
+			<if test="planTtl != null">plan_ttl = #{planTtl},</if>
+			<if test="planSeCd != null">plan_se_cd = #{planSeCd},</if>
+			<if test="bgngDt != null">bgng_dt = #{bgngDt},</if>
+			<if test="endDt != null">end_dt = #{endDt},</if>
+			<if test="upDmndPlanId != null">up_dmnd_plan_id = #{upDmndPlanId},</if>
+			<if test="clsfSystmVerId != null">clsf_systm_ver_id = #{clsfSystmVerId},</if>
+			<if test="planSttsCd != null">plan_stts_cd = #{planSttsCd},</if>
+			<if test="delYn != null">del_yn = #{delYn},</if>
+			<if test="enfcSeCd != null">enfc_se_cd = #{enfcSeCd},</if>
+			<if test="enfcDtlSeCd != null">enfc_dtl_se_cd = #{enfcDtlSeCd},</if>
+			<if test="mbcmtTypeCd != null">mbcmt_type_cd = #{mbcmtTypeCd},</if>
+			<if test="rmrkCn != null">rmrk_cn = #{rmrkCn},</if>
+			<if test="expsrYn != null">expsr_yn = #{expsrYn},</if>
+			<if test="qitemMngExpsrYn != null">qitem_mng_expsr_yn = #{qitemMngExpsrYn},</if>
+			<if test="aprvGroupNo != null">aprv_group_no = #{aprvGroupNo, jdbcType=BIGINT},</if>
+			<if test="aprvYn != null">aprv_yn = #{aprvYn},</if>
+			<!-- 공통: 수정 일시/최종등록자 -->
+			last_reg_dt = CURRENT_TIMESTAMP,
+			last_rgtr_id = COALESCE(#{lastRgtrId}, 'SYSTEM')
+		</set>
+		WHERE dmnd_plan_id = #{dmndPlanId}
+	</update>
+
+	<!-- 삭제 -->
+	<delete id="delete" parameterType="string">
+		DELETE
+		FROM asq_dmnd_plan_b
+		WHERE dmnd_plan_id = #{dmndPlanId}
+	</delete>
+
+</mapper>

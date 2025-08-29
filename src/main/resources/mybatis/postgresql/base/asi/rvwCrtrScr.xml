@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="rvwCrtrScr">
+
+  <resultMap id="RvwCrtrScrResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asi.vo.RvwCrtrScrVo">
+    <id     property="rvwCrtrScrSn" column="rvw_crtr_scr_sn"/>
+    <result property="qitemTypeCd"   column="qitem_type_cd"/>
+    <result property="qitemCnt"      column="qitem_cnt"/>
+    <result property="qitemScorScr"  column="qitem_scor_scr"/>
+    <result property="crtrScr"       column="crtr_scr"/>
+    <result property="rvwCrtrSn"     column="rvw_crtr_sn"/>
+    <result property="frstRegDt"     column="frst_reg_dt"/>
+    <result property="lastRegDt"     column="last_reg_dt"/>
+    <result property="frstRgtrId"    column="frst_rgtr_id"/>
+    <result property="lastRgtrId"    column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="int"
+          resultMap="RvwCrtrScrResultMap">
+    SELECT *
+      FROM asi_rvw_crtr_scr_d
+     WHERE rvw_crtr_scr_sn = #{rvwCrtrScrSn}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.RvwCrtrScrVo">
+    INSERT INTO asi_rvw_crtr_scr_d (
+      rvw_crtr_scr_sn,
+      qitem_type_cd,
+      qitem_cnt,
+      qitem_scor_scr,
+      crtr_scr,
+      rvw_crtr_sn,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{rvwCrtrScrSn},
+      #{qitemTypeCd},
+      #{qitemCnt},
+      #{qitemScorScr},
+      #{crtrScr},
+      #{rvwCrtrSn},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.RvwCrtrScrVo">
+    UPDATE asi_rvw_crtr_scr_d
+    <set>
+      qitem_type_cd   = #{qitemTypeCd},
+      qitem_cnt       = #{qitemCnt},
+      qitem_scor_scr  = #{qitemScorScr},
+      crtr_scr        = #{crtrScr},
+      rvw_crtr_sn     = #{rvwCrtrSn},
+      last_reg_dt     = CURRENT_TIMESTAMP,
+      last_rgtr_id    = #{lastRgtrId}
+    </set>
+    WHERE rvw_crtr_scr_sn = #{rvwCrtrScrSn}
+  </update>
+
+  <delete id="delete"
+          parameterType="int">
+    DELETE FROM asi_rvw_crtr_scr_d
+     WHERE rvw_crtr_scr_sn = #{rvwCrtrScrSn}
+  </delete>
+</mapper>

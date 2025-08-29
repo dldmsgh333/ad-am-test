@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="rvwCrtrChcAcart">
+
+  <resultMap id="RvwCrtrChcAcartResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asi.vo.RvwCrtrChcAcartVo">
+    <id     property="chcAcartSn"     column="chc_acart_sn"/>
+    <result property="rvwCrtrSn"      column="rvw_crtr_sn"/>
+    <result property="tsppDmndRqstSn"  column="tspp_dmnd_rqst_sn"/>
+    <result property="tsppSn"          column="tspp_sn"/>
+    <result property="regUserSn"       column="reg_user_sn"/>
+    <result property="regDt"           column="reg_dt"/>
+    <result property="mdfcnUserSn"     column="mdfcn_user_sn"/>
+    <result property="mdfcnDt"         column="mdfcn_dt"/>
+    <result property="qitemTypeCd"     column="qitem_type_cd"/>
+    <result property="acartCd"         column="acart_cd"/>
+    <result property="qitemCnt"        column="qitem_cnt"/>
+    <result property="crtrScr"         column="crtr_scr"/>
+    <result property="cnvsScr"         column="cnvs_scr"/>
+    <result property="scorScr"         column="scor_scr"/>
+    <result property="frstRegDt"       column="frst_reg_dt"/>
+    <result property="lastRegDt"       column="last_reg_dt"/>
+    <result property="frstRgtrId"      column="frst_rgtr_id"/>
+    <result property="lastRgtrId"      column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="int"
+          resultMap="RvwCrtrChcAcartResultMap">
+    SELECT *
+      FROM asi_rvw_crtr_chc_acart_d
+     WHERE chc_acart_sn = #{chcAcartSn}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.RvwCrtrChcAcartVo">
+    INSERT INTO asi_rvw_crtr_chc_acart_d (
+      rvw_crtr_sn,
+      tspp_dmnd_rqst_sn,
+      tspp_sn,
+      reg_user_sn,
+      reg_dt,
+      mdfcn_user_sn,
+      mdfcn_dt,
+      qitem_type_cd,
+      acart_cd,
+      qitem_cnt,
+      crtr_scr,
+      cnvs_scr,
+      scor_scr,
+      chc_acart_sn,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{rvwCrtrSn},
+      #{tsppDmndRqstSn},
+      #{tsppSn},
+      #{regUserSn},
+      TO_CHAR(CURRENT_TIMESTAMP,'YYYYMMDDHH24MISS'),
+      #{mdfcnUserSn},
+      TO_CHAR(CURRENT_TIMESTAMP,'YYYYMMDDHH24MISS'),
+      #{qitemTypeCd},
+      #{acartCd},
+      #{qitemCnt},
+      #{crtrScr},
+      #{cnvsScr},
+      #{scorScr},
+      #{chcAcartSn},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.RvwCrtrChcAcartVo">
+    UPDATE asi_rvw_crtr_chc_acart_d
+    <set>
+      rvw_crtr_sn            = #{rvwCrtrSn},
+      tspp_dmnd_rqst_sn      = #{tsppDmndRqstSn},
+      tspp_sn                = #{tsppSn},
+      reg_user_sn            = #{regUserSn},
+      reg_dt                 = TO_CHAR(CURRENT_TIMESTAMP,'YYYYMMDDHH24MISS'),
+      mdfcn_user_sn          = #{mdfcnUserSn},
+      mdfcn_dt               = TO_CHAR(CURRENT_TIMESTAMP,'YYYYMMDDHH24MISS'),
+      qitem_type_cd          = #{qitemTypeCd},
+      acart_cd               = #{acartCd},
+      qitem_cnt              = #{qitemCnt},
+      crtr_scr               = #{crtrScr},
+      cnvs_scr               = #{cnvsScr},
+      scor_scr               = #{scorScr},
+      last_reg_dt            = CURRENT_TIMESTAMP,
+      last_rgtr_id           = #{lastRgtrId}
+    </set>
+    WHERE chc_acart_sn = #{chcAcartSn}
+  </update>
+
+  <delete id="delete"
+          parameterType="int">
+    DELETE FROM asi_rvw_crtr_chc_acart_d
+     WHERE chc_acart_sn = #{chcAcartSn}
+  </delete>
+</mapper>

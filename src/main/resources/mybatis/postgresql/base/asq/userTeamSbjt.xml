@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="userTeamSbjt">
+
+  <resultMap id="UserTeamSbjtResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamSbjtVo">
+    <id     property="userTeamSn" column="user_team_sn"/>
+    <id     property="sbjctCd"    column="sbjct_cd"/>
+    <result property="frstRegDt"  column="frst_reg_dt"/>
+    <result property="lastRegDt"  column="last_reg_dt"/>
+    <result property="frstRgtrId" column="frst_rgtr_id"/>
+    <result property="lastRgtrId" column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamSbjtVo"
+          resultMap="UserTeamSbjtResultMap">
+    SELECT *
+      FROM asq_user_team_sbjt_d
+     WHERE user_team_sn = #{userTeamSn}
+       AND sbjct_cd      = #{sbjctCd}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamSbjtVo">
+    INSERT INTO asq_user_team_sbjt_d (
+      user_team_sn,
+      sbjct_cd,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{userTeamSn},
+      #{sbjctCd},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamSbjtVo">
+    UPDATE asq_user_team_sbjt_d
+    <set>
+      last_reg_dt  = CURRENT_TIMESTAMP,
+      last_rgtr_id = #{lastRgtrId}
+    </set>
+    WHERE user_team_sn = #{userTeamSn}
+      AND sbjct_cd      = #{sbjctCd}
+  </update>
+
+  <delete id="delete"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamSbjtVo">
+    DELETE FROM asq_user_team_sbjt_d
+     WHERE user_team_sn = #{userTeamSn}
+       AND sbjct_cd      = #{sbjctCd}
+  </delete>
+</mapper>

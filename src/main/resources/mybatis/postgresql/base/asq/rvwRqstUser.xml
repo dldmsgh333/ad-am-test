@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="rvwRqstUser">
+
+  <resultMap id="RvwRqstUserResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwRqstUserVo">
+    <id     property="rvwRqstSn"   column="rvw_rqst_sn"/>
+    <id     property="userSn"      column="user_sn"/>
+    <result property="rvwSttsCd"   column="rvw_stts_cd"/>
+    <result property="delYn"       column="del_yn"/>
+    <result property="frstRegDt"   column="frst_reg_dt"/>
+    <result property="lastRegDt"   column="last_reg_dt"/>
+    <result property="frstRgtrId"  column="frst_rgtr_id"/>
+    <result property="lastRgtrId"  column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwRqstUserVo"
+          resultMap="RvwRqstUserResultMap">
+    SELECT *
+      FROM asq_rvw_rqst_user_d
+     WHERE rvw_rqst_sn = #{rvwRqstSn}
+       AND user_sn     = #{userSn}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwRqstUserVo">
+    INSERT INTO asq_rvw_rqst_user_d (
+      rvw_rqst_sn,
+      user_sn,
+      rvw_stts_cd,
+      del_yn,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{rvwRqstSn},
+      #{userSn},
+      #{rvwSttsCd},
+      #{delYn},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwRqstUserVo">
+    UPDATE asq_rvw_rqst_user_d
+    <set>
+      rvw_stts_cd  = #{rvwSttsCd},
+      del_yn       = #{delYn},
+      last_reg_dt  = CURRENT_TIMESTAMP,
+      last_rgtr_id = #{lastRgtrId}
+    </set>
+    WHERE rvw_rqst_sn = #{rvwRqstSn}
+      AND user_sn     = #{userSn}
+  </update>
+
+  <delete id="delete"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwRqstUserVo">
+    DELETE FROM asq_rvw_rqst_user_d
+     WHERE rvw_rqst_sn = #{rvwRqstSn}
+       AND user_sn     = #{userSn}
+  </delete>
+
+</mapper>

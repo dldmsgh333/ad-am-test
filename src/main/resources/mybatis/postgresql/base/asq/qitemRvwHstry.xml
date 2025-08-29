@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="qitemRvwHstry">
+
+  <resultMap id="QitemRvwHstryResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.QitemRvwHstryVo">
+    <id     property="qitemRvwHstrySn" column="qitem_rvw_hstry_sn"/>
+    <result property="dataSn"            column="data_sn"/>
+    <result property="userSn"            column="user_sn"/>
+    <result property="memoCn"            column="memo_cn"/>
+    <result property="rvwDt"             column="rvw_dt"/>
+    <result property="rvwSttsCd"         column="rvw_stts_cd"/>
+    <result property="testPrgrsMi"       column="test_prgrs_mi"/>
+    <result property="testPrgrsSs"       column="test_prgrs_ss"/>
+    <result property="difcSn"            column="difc_sn"/>
+    <result property="rvwCycl"           column="rvw_cycl"/>
+    <result property="blobSn"            column="blob_sn"/>
+    <result property="userAnswCn"        column="user_answ_cn"/>
+    <result property="userIgiCycl"       column="user_igi_cycl"/>
+    <result property="userAnswOrignlCn"  column="user_answ_orignl_cn"/>
+    <result property="frstRegDt"         column="frst_reg_dt"/>
+    <result property="lastRegDt"         column="last_reg_dt"/>
+    <result property="frstRgtrId"        column="frst_rgtr_id"/>
+    <result property="lastRgtrId"        column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="int"
+          resultMap="QitemRvwHstryResultMap">
+    SELECT *
+      FROM asq_qitem_rvw_hstry_h
+     WHERE qitem_rvw_hstry_sn = #{qitemRvwHstrySn}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.QitemRvwHstryVo">
+    INSERT INTO asq_qitem_rvw_hstry_h (
+      data_sn,
+      user_sn,
+      memo_cn,
+      rvw_dt,
+      rvw_stts_cd,
+      test_prgrs_mi,
+      test_prgrs_ss,
+      difc_sn,
+      rvw_cycl,
+      blob_sn,
+      user_answ_cn,
+      user_igi_cycl,
+      user_answ_orignl_cn,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{dataSn},
+      #{userSn},
+      #{memoCn},
+      TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      #{rvwSttsCd},
+      #{testPrgrsMi},
+      #{testPrgrsSs},
+      #{difcSn},
+      #{rvwCycl},
+      #{blobSn},
+      #{userAnswCn},
+      #{userIgiCycl},
+      #{userAnswOrignlCn},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.QitemRvwHstryVo">
+    UPDATE asq_qitem_rvw_hstry_h
+    <set>
+      data_sn              = #{dataSn},
+      user_sn              = #{userSn},
+      memo_cn              = #{memoCn},
+      rvw_dt               = TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      rvw_stts_cd          = #{rvwSttsCd},
+      test_prgrs_mi        = #{testPrgrsMi},
+      test_prgrs_ss        = #{testPrgrsSs},
+      difc_sn              = #{difcSn},
+      rvw_cycl             = #{rvwCycl},
+      blob_sn              = #{blobSn},
+      user_answ_cn         = #{userAnswCn},
+      user_igi_cycl        = #{userIgiCycl},
+      user_answ_orignl_cn  = #{userAnswOrignlCn},
+      last_reg_dt          = CURRENT_TIMESTAMP,
+      last_rgtr_id         = #{lastRgtrId}
+    </set>
+    WHERE qitem_rvw_hstry_sn = #{qitemRvwHstrySn}
+  </update>
+
+  <delete id="delete"
+          parameterType="int">
+    DELETE FROM asq_qitem_rvw_hstry_h
+     WHERE qitem_rvw_hstry_sn = #{qitemRvwHstrySn}
+  </delete>
+
+</mapper>

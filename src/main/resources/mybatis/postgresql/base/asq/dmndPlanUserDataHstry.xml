@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dmndPlanUserDataHstry">
+
+    <resultMap id="DmndPlanUserDataHstryResultMap"
+               type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanUserDataHstryVo">
+        <id     property="dmndRgstSn"   column="dmnd_rgst_sn"/>
+        <id     property="dataSn"       column="data_sn"/>
+        <result property="sttsCd"       column="stts_cd"/>
+        <result property="regUserSn"    column="reg_user_sn"/>
+        <result property="regDt"        column="reg_dt"/>
+        <result property="mdfcnUserSn"  column="mdfcn_user_sn"/>
+        <result property="mdfcnDt"      column="mdfcn_dt"/>
+        <result property="userIgiCycl"  column="user_igi_cycl"/>
+        <result property="frstRegDt"    column="frst_reg_dt"/>
+        <result property="lastRegDt"    column="last_reg_dt"/>
+        <result property="frstRgtrId"   column="frst_rgtr_id"/>
+        <result property="lastRgtrId"   column="last_rgtr_id"/>
+    </resultMap>
+
+    <!-- 조회 -->
+    <select id="selectById"
+            parameterType="map"
+            resultMap="DmndPlanUserDataHstryResultMap">
+        SELECT * 
+          FROM asq_dmnd_plan_user_data_hstry_h
+         WHERE dmnd_rgst_sn = #{dmndRgstSn}
+           AND data_sn      = #{dataSn}
+    </select>
+
+    <!-- 등록 -->
+    <insert id="insert"
+            parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanUserDataHstryVo">
+        INSERT INTO asq_dmnd_plan_user_data_hstry_h (
+            dmnd_rgst_sn,
+            data_sn,
+            stts_cd,
+            reg_user_sn,
+            reg_dt,
+            mdfcn_user_sn,
+            mdfcn_dt,
+            user_igi_cycl,
+            frst_reg_dt,
+            last_reg_dt,
+            frst_rgtr_id,
+            last_rgtr_id
+        ) VALUES (
+            #{dmndRgstSn},
+            #{dataSn},
+            #{sttsCd},
+            #{regUserSn},
+            TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+            #{mdfcnUserSn},
+            TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+            #{userIgiCycl},
+            CURRENT_TIMESTAMP,
+            CURRENT_TIMESTAMP,
+            #{frstRgtrId},
+            #{lastRgtrId}
+        )
+    </insert>
+
+    <!-- 수정 -->
+    <update id="update"
+            parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanUserDataHstryVo">
+        UPDATE asq_dmnd_plan_user_data_hstry_h
+        <set>
+            <if test="sttsCd != null">       stts_cd        = #{sttsCd},</if>
+            <if test="regUserSn != null">    reg_user_sn    = #{regUserSn},</if>
+            <if test="mdfcnUserSn != null">  mdfcn_user_sn  = #{mdfcnUserSn},</if>
+            <if test="userIgiCycl != null">  user_igi_cycl  = #{userIgiCycl},</if>
+            mdfcn_dt      = TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+            last_reg_dt   = CURRENT_TIMESTAMP,
+            last_rgtr_id  = #{lastRgtrId}
+        </set>
+        WHERE dmnd_rgst_sn = #{dmndRgstSn}
+          AND data_sn      = #{dataSn}
+    </update>
+
+    <!-- 삭제 -->
+    <delete id="delete"
+            parameterType="map">
+        DELETE FROM asq_dmnd_plan_user_data_hstry_h
+         WHERE dmnd_rgst_sn = #{dmndRgstSn}
+           AND data_sn      = #{dataSn}
+    </delete>
+
+</mapper>

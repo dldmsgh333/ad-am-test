@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dmndPlanAprvStts">
+
+  <resultMap id="DmndPlanAprvSttsResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanAprvSttsVo">
+    <id     property="aprvGroupNo"  column="aprv_group_no"/>
+    <result property="modCd"        column="mod_cd"/>
+    <result property="prcsCd"       column="prcs_cd"/>
+    <result property="dmndPlanSn"   column="dmnd_plan_sn"/>
+    <result property="qitemSn"      column="qitem_sn"/>
+    <result property="aprvSeq"      column="aprv_seq"/>
+    <result property="userGroupCd"  column="user_group_cd"/>
+    <result property="userSn"       column="user_sn"/>
+    <result property="aprvYn"       column="aprv_yn"/>
+    <result property="aprvYmd"      column="aprv_ymd"/>
+    <result property="rtrcnRsn"     column="rtrcn_rsn"/>
+    <result property="rtrcnYmd"     column="rtrcn_ymd"/>
+    <result property="regDt"        column="reg_dt"/>
+    <result property="regUserSn"    column="reg_user_sn"/>
+    <result property="trgtUserSn"   column="trgt_user_sn"/>
+    <result property="frstRgtrId"   column="frst_rgtr_id"/>
+    <result property="frstRegDt"    column="frst_reg_dt"/>
+    <result property="lastRgtrId"   column="last_rgtr_id"/>
+    <result property="lastRegDt"    column="last_reg_dt"/>
+  </resultMap>
+
+  <select id="selectById" parameterType="int" resultMap="DmndPlanAprvSttsResultMap">
+    SELECT * 
+      FROM asq_dmnd_plan_aprv_stts_d
+     WHERE aprv_group_no = #{aprvGroupNo}
+  </select>
+
+  <select id="selectListByDmndPlanSn" parameterType="int" resultMap="DmndPlanAprvSttsResultMap">
+    SELECT * 
+      FROM asq_dmnd_plan_aprv_stts_d
+     WHERE dmnd_plan_sn = #{dmndPlanSn}
+     ORDER BY aprv_seq
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanAprvSttsVo">
+    INSERT INTO asq_dmnd_plan_aprv_stts_d (
+      aprv_group_no,
+      mod_cd, prcs_cd, dmnd_plan_sn, qitem_sn, aprv_seq,
+      user_group_cd, user_sn, aprv_yn, aprv_ymd,
+      rtrcn_rsn, rtrcn_ymd,
+      reg_dt, reg_user_sn, trgt_user_sn,
+      frst_rgtr_id, frst_reg_dt,
+      last_rgtr_id, last_reg_dt
+    ) VALUES (
+      #{aprvGroupNo},
+      #{modCd}, #{prcsCd}, #{dmndPlanSn}, #{qitemSn}, #{aprvSeq},
+      #{userGroupCd}, #{userSn}, #{aprvYn}, #{aprvYmd},
+      #{rtrcnRsn}, #{rtrcnYmd},
+      #{regDt}, #{regUserSn}, #{trgtUserSn},
+      #{frstRgtrId}, CURRENT_TIMESTAMP,
+      #{lastRgtrId},  CURRENT_TIMESTAMP
+    )
+  </insert>
+
+  <update id="update"
+        parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanAprvSttsVo">
+	  UPDATE asq_dmnd_plan_aprv_stts_d
+	  <set>
+	    <if test="modCd != null">mod_cd        = #{modCd},</if>
+	    <if test="prcsCd != null">prcs_cd       = #{prcsCd},</if>
+	    <if test="dmndPlanSn != null">dmnd_plan_sn  = #{dmndPlanSn},</if>
+	    <if test="qitemSn != null">qitem_sn      = #{qitemSn},</if>
+	    <if test="aprvSeq != null">aprv_seq      = #{aprvSeq},</if>
+	    <if test="userGroupCd != null">user_group_cd     = #{userGroupCd},</if>
+	    <if test="userSn != null">user_sn       = #{userSn},</if>
+	    <if test="aprvYn != null">aprv_yn       = #{aprvYn},</if>
+	    <if test="aprvYmd != null">aprv_ymd      = #{aprvYmd},</if>
+	    <if test="rtrcnRsn != null">rtrcn_rsn     = #{rtrcnRsn},</if>
+	    <if test="rtrcnYmd != null">rtrcn_ymd     = #{rtrcnYmd},</if>
+	    <if test="regDt != null">reg_dt        = #{regDt},</if>
+	    <if test="regUserSn != null">reg_user_sn   = #{regUserSn},</if>
+	    <if test="trgtUserSn != null">trgt_user_sn  = #{trgtUserSn},</if>
+	    <!-- 항상 갱신할 항목: 최종등록자, 최종등록일시 -->
+	    last_rgtr_id    = #{lastRgtrId},
+	    last_reg_dt     = CURRENT_TIMESTAMP
+	  </set>
+	  WHERE aprv_group_no = #{aprvGroupNo}
+	</update>
+
+  <delete id="delete" parameterType="long">
+    DELETE FROM asq_dmnd_plan_aprv_stts_d
+     WHERE aprv_group_no = #{aprvGroupNo}
+  </delete>
+
+</mapper>

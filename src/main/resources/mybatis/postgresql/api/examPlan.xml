@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="api.examPlan">
+
+	<select id="list" parameterType="CHashMap" resultType="CHashMap">
+		SELECT *
+		FROM asq_dmnd_plan_b NRP
+		WHERE del_yn = 'N'
+	</select>
+
+</mapper>

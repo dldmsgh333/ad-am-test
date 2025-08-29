@@ -1,0 +1,36 @@
+spring:
+  config:
+    activate:
+      on-profile: stg
+    import:
+      - classpath:/yaml/stg/redis.yml
+      - classpath:/yaml/stg/datasource-ro.yml
+      - classpath:/yaml/stg/datasource-rw.yml
+
+logging:
+  config: classpath:logback-stg.xml
+
+spring.cloud.openfeign.client.config:
+    connectTimeout: ${OPENFEIGN_CLIENT_CONNECTTIMEOUT:5000}   # 연결 시도 타임아웃 (ms) [7]
+    readTimeout: ${OPENFEIGN_CLIENT_READTIMEOUT:10000}        # 응답 대기 시간 (ms) [7]
+    loggerLevel: ${OPENFEIGN_CLIENT_LOGGERLEVEL:full}
+
+adnp-msa-url:
+  ad-ap: http://localhost:8901               # 1. 학업성취도 지원포탈
+  ad-ma: http://localhost:8902               # 2. 채점시스템
+  ad-ws: http://localhost:8903               # 3. 통합인력풀
+  ad-ps: http://localhost:8904               # 4. 시행시스템(감독)-시행/배정
+  ad-am-result: http://localhost:8905        # 5. 평가관리시스템-결과
+  ad-am-level-setting: http://localhost:8906 # 6. 평가관리시스템-수준설정
+  ad-am-test-bank: http://localhost:8907     # 7. 평가관리시스템-출제/문제은행
+  ad-se: http://localhost:8908               # 8. 시행시스템(학생)-응시
+  ad-mgmt: http://localhost:8909             # 9. 포털-관리시스템
+  ba-nb: http://localhost:8910               # 10. 국가기초학력 지원포털
+  ba-lm: http://localhost:8911               # 11 학습관리-LMS
+  ba-lc: http://localhost:8912               # 12. 학습콘텐츠관리-LCMS
+  ba-lr: http://localhost:8913               # 13. 학습이력관리-LRS
+  ba-mgmt: http://localhost:8914             # 14. 관리시스템
+  cm-ss: http://localhost:8915               # 15. 설문서비스(사용자)
+  cm-mgmt: http://localhost:8916             # 16. 관리시스템(사용자)
+  cm-batch: http://localhost:8917            # 17. 배치
+  ad-cm: http://localhost:8918               # 18. 학업성취도-공통

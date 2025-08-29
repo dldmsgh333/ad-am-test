@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="userTeamMber">
+
+  <resultMap id="UserTeamMberResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamMberVo">
+    <id     property="userTeamSn" column="user_team_sn"/>
+    <id     property="userSn"     column="user_sn"/>
+    <result property="sysopYn"     column="sysop_yn"/>
+    <result property="frstRegDt"   column="frst_reg_dt"/>
+    <result property="lastRegDt"   column="last_reg_dt"/>
+    <result property="frstRgtrId"  column="frst_rgtr_id"/>
+    <result property="lastRgtrId"  column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamMberVo"
+          resultMap="UserTeamMberResultMap">
+    SELECT *
+      FROM asq_user_team_mber_d
+     WHERE user_team_sn = #{userTeamSn}
+       AND user_sn      = #{userSn}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamMberVo">
+    INSERT INTO asq_user_team_mber_d (
+      user_team_sn,
+      user_sn,
+      sysop_yn,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{userTeamSn},
+      #{userSn},
+      #{sysopYn},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamMberVo">
+    UPDATE asq_user_team_mber_d
+    <set>
+      sysop_yn     = #{sysopYn},
+      last_reg_dt  = CURRENT_TIMESTAMP,
+      last_rgtr_id = #{lastRgtrId}
+    </set>
+    WHERE user_team_sn = #{userTeamSn}
+      AND user_sn      = #{userSn}
+  </update>
+
+  <delete id="delete"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamMberVo">
+    DELETE FROM asq_user_team_mber_d
+     WHERE user_team_sn = #{userTeamSn}
+       AND user_sn      = #{userSn}
+  </delete>
+
+</mapper>

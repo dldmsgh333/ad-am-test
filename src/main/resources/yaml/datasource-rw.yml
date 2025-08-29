@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    transaction:
+      url: ${SPRING_RO_DATASOURCE_URL:jdbc:postgresql://172.26.101.30:5432/dadnp}
+      driver-class-name: org.postgresql.Driver
+      username: ${SPRING_RO_DATASOURCE_USERNAME:cmapp}
+      password: ${SPRING_RO_DATASOURCE_PASSWORD:Kicecmapp2025#$}
+      hikari:
+        pool-name: HikariWritePool
+        auto-commit: false
+        read-only: false
+        maximum-pool-size: ${SPRING_RW_DATASOURCE_MAXIMUMPOOLSIZE:10}                        # 최대 커넥션 수. (CPU 코어 수 * 2) + 스핀들 수 공식 참고
+        minimum-idle: ${SPRING_RW_DATASOURCE_MINIMUMIDLE:10}                                 # 최소 유휴 커넥션 수. 트래픽 급증에 대비해 maximum-pool-size와 동일하게 설정 권장
+        # --- HikariCP 커넥션 타임아웃 및 생명주기 설정 ---
+        connection-timeout: ${SPRING_DATASOURCE_CONNECTIONTIMEOUT:30000}                  # 풀에서 커넥션을 얻기까지 대기하는 최대 시간 (ms). 30초
+        idle-timeout: ${SPRING_DATASOURCE_IDLETIMEOUT:600000}                             # 커넥션이 풀에서 유휴 상태로 유지될 수 있는 최대 시간 (ms). 10분
+        max-lifetime: ${SPRING_DATASOURCE_MAXLIFETIME:1800000}                           # 커넥션의 최대 수명 (ms). DB나 네트워크의 타임아웃보다 짧게 설정. 30분
+        # --- HikariCP 커넥션 유효성 검사 설정 ---
+        connection-test-query: SELECT 1                                                      # 커넥션 유효성 검사 쿼리. PostgreSQL에 적합
+        validation-timeout: ${SPRING_DATASOURCE_VALIDATIONTIMEOUT:5000}                    # 유효성 검사 쿼리의 타임아웃 (ms). 5초
+        leak-detection-threshold: ${SPRING_DATASOURCE_LEAKDETECTIONTHRESHOLD:60000}

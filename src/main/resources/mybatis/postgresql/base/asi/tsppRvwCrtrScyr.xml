@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="tsppRvwCrtrScyr">
+
+  <resultMap id="TsppRvwCrtrScyrResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asi.vo.TsppRvwCrtrScyrVo">
+    <id     property="rvwCrtrScyrSn" column="rvw_crtr_scyr_sn"/>
+    <id     property="rvwCrtrSn"     column="rvw_crtr_sn"/>
+    <id     property="scyrSeCd"      column="scyr_se_cd"/>
+    <result property="frstRegDt"     column="frst_reg_dt"/>
+    <result property="lastRegDt"     column="last_reg_dt"/>
+    <result property="frstRgtrId"    column="frst_rgtr_id"/>
+    <result property="lastRgtrId"    column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.TsppRvwCrtrScyrVo"
+          resultMap="TsppRvwCrtrScyrResultMap">
+    SELECT *
+      FROM asi_tspp_rvw_crtr_scyr_d
+     WHERE rvw_crtr_scyr_sn = #{rvwCrtrScyrSn}
+       AND rvw_crtr_sn       = #{rvwCrtrSn}
+       AND scyr_se_cd        = #{scyrSeCd}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.TsppRvwCrtrScyrVo">
+    INSERT INTO asi_tspp_rvw_crtr_scyr_d
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="rvwCrtrScyrSn != null">rvw_crtr_scyr_sn,</if>
+      <if test="rvwCrtrSn != null">rvw_crtr_sn,</if>
+      <if test="scyrSeCd != null">scyr_se_cd,</if>
+      <if test="frstRegDt != null">frst_reg_dt,</if>
+      <if test="lastRegDt != null">last_reg_dt,</if>
+      <if test="frstRgtrId != null">frst_rgtr_id,</if>
+      <if test="lastRgtrId != null">last_rgtr_id,</if>
+    </trim>
+    <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+      <if test="rvwCrtrScyrSn != null">#{rvwCrtrScyrSn},</if>
+      <if test="rvwCrtrSn != null">#{rvwCrtrSn},</if>
+      <if test="scyrSeCd != null">#{scyrSeCd},</if>
+      <if test="frstRegDt != null">#{frstRegDt}::timestamp,</if>
+      <if test="lastRegDt != null">#{lastRegDt}::timestamp,</if>
+      <if test="frstRgtrId != null">#{frstRgtrId},</if>
+      <if test="lastRgtrId != null">#{lastRgtrId},</if>
+    </trim>
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.TsppRvwCrtrScyrVo">
+    UPDATE asi_tspp_rvw_crtr_scyr_d
+    <set>
+      <if test="lastRegDt != null">last_reg_dt = #{lastRegDt}::timestamp,</if>
+      <if test="lastRgtrId != null">last_rgtr_id = #{lastRgtrId},</if>
+    </set>
+    WHERE rvw_crtr_scyr_sn = #{rvwCrtrScyrSn}
+      AND rvw_crtr_sn       = #{rvwCrtrSn}
+      AND scyr_se_cd        = #{scyrSeCd}
+  </update>
+
+  <delete id="delete"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.TsppRvwCrtrScyrVo">
+    DELETE FROM asi_tspp_rvw_crtr_scyr_d
+     WHERE rvw_crtr_scyr_sn = #{rvwCrtrScyrSn}
+       AND rvw_crtr_sn       = #{rvwCrtrSn}
+       AND scyr_se_cd        = #{scyrSeCd}
+  </delete>
+
+</mapper>

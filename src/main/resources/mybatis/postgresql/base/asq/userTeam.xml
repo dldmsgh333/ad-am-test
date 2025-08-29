@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="userTeam">
+
+  <resultMap id="UserTeamResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamVo">
+    <id     property="userTeamSn"   column="user_team_sn"/>
+    <result property="regDt"         column="reg_dt"/>
+    <result property="mdfcnUserSn"   column="mdfcn_user_sn"/>
+    <result property="mdfcnDt"       column="mdfcn_dt"/>
+    <result property="userTeamNm"    column="user_team_nm"/>
+    <result property="rmvYn"         column="rmv_yn"/>
+    <result property="regUserSn"     column="reg_user_sn"/>
+    <result property="frstRegDt"     column="frst_reg_dt"/>
+    <result property="lastRegDt"     column="last_reg_dt"/>
+    <result property="frstRgtrId"    column="frst_rgtr_id"/>
+    <result property="lastRgtrId"    column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="int"
+          resultMap="UserTeamResultMap">
+    SELECT *
+      FROM asq_user_team_b
+     WHERE user_team_sn = #{userTeamSn}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamVo">
+    INSERT INTO asq_user_team_b (
+      user_team_sn,
+      reg_dt,
+      mdfcn_user_sn,
+      mdfcn_dt,
+      user_team_nm,
+      rmv_yn,
+      reg_user_sn,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{userTeamSn},
+      TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      #{mdfcnUserSn},
+      TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      #{userTeamNm},
+      #{rmvYn},
+      #{regUserSn},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.UserTeamVo">
+    UPDATE asq_user_team_b
+    <set>
+      mdfcn_user_sn = #{mdfcnUserSn},
+      mdfcn_dt      = TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      user_team_nm  = #{userTeamNm},
+      rmv_yn        = #{rmvYn},
+      last_reg_dt   = CURRENT_TIMESTAMP,
+      last_rgtr_id  = #{lastRgtrId}
+    </set>
+    WHERE user_team_sn = #{userTeamSn}
+  </update>
+
+  <delete id="delete"
+          parameterType="int">
+    DELETE FROM asq_user_team_b
+     WHERE user_team_sn = #{userTeamSn}
+  </delete>
+
+</mapper>

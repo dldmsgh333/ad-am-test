@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="comCd">
+<!-- Vo 필드 ↔ 컬럼 매핑 -->
+  <resultMap id="ComCdResultMap" type="kr.re.kice.adnp.ad.am.base.domain.ase.comcd.vo.ComCdVo">
+    <id     property="mainCd"        column="main_cd"/>
+    <id     property="anxCd"         column="anx_cd"/>
+    <result property="comCdNm"       column="com_cd_nm"/>
+    <result property="comCdExpln"    column="com_cd_expln"/>
+    <result property="comCd"         column="com_cd"/>
+    <result property="useYn"         column="use_yn"/>
+    <result property="seq"           column="seq"/>
+    <result property="delYn"         column="del_yn"/>
+    <result property="regUserSn"     column="reg_user_sn"/>
+    <result property="regDt"         column="reg_dt"/>
+    <result property="mdfcnUserSn"   column="mdfcn_user_sn"/>
+    <result property="mdfcnDt"       column="mdfcn_dt"/>
+    <result property="comCdEngNm"    column="com_cd_eng_nm"/>
+    <result property="comCdEngExpln" column="com_cd_eng_expln"/>
+  </resultMap>
+
+  <!-- 코드 그룹 목록 조회 -->
+  <select id="groupList"   resultType="java.lang.String">
+    SELECT
+      main_cd
+    FROM aee_com_cd_b
+    WHERE del_yn = 'N'
+    GROUP BY main_cd
+    ORDER BY main_cd
+  </select>
+
+  <!-- 특정 주코드에 속한 코드 목록 조회 -->
+  <select id="list"
+          parameterType="string"
+          resultMap="ComCdResultMap">
+    SELECT
+      main_cd,
+      anx_cd,
+      com_cd_nm,
+      com_cd_expln,
+      com_cd,
+      use_yn,
+      seq,
+      del_yn,
+      reg_user_sn,
+      reg_dt,
+      mdfcn_user_sn,
+      mdfcn_dt,
+      com_cd_eng_nm,
+      com_cd_eng_expln
+    FROM aee_com_cd_b
+    WHERE del_yn = 'N'
+      AND main_cd = #{mainCd}
+    ORDER BY seq
+  </select>
+
+
+	<select id="selectCodeTreeList" resultType="CHashMap">
+		WITH RECURSIVE comm_tree AS (
+		  -- 1. 최상위(루트) 노드: main_cd = '#' 인 항목
+		  SELECT
+		    main_cd,                                  -- mast_cd → main_cd
+		    anx_cd,                                   -- sub_cd  → anx_cd
+		    com_cd_nm,                                -- comm_cd_nm → com_cd_nm
+		    com_cd_expln,                             -- comm_cd_dsc → com_cd_expln
+		    com_cd,                                   -- comm_cd_val → com_cd
+		    use_yn,                                   -- use_yn 그대로
+		    seq,                                      -- ord → seq
+		    del_yn,                                   -- del_yn 그대로
+		    reg_user_sn,                              -- reg_usr_id → reg_user_sn
+		    reg_dt,                                   -- reg_dts → reg_dt
+		    mdfcn_user_sn,                            -- mod_usr_id → mdfcn_user_sn
+		    mdfcn_dt,                                 -- mod_dts → mdfcn_dt
+		    com_cd_eng_nm,                            -- comm_cd_nm_en → com_cd_eng_nm
+		    com_cd_eng_expln,                         -- comm_cd_dsc_en → com_cd_eng_expln
+		    1 AS lvl,
+		    anx_cd::text AS path                      -- sub_cd::text → anx_cd::text
+		  FROM ase_com_cd_b
+		  WHERE main_cd = '#'
+		  UNION ALL
+		  -- 2. 재귀 단계: 부모의 anx_cd 에 매칭되는 child 레코드를 계속 탐색
+		  SELECT
+		    c.main_cd,
+		    c.anx_cd,
+		    c.com_cd_nm,
+		    c.com_cd_expln,
+		    c.com_cd,
+		    c.use_yn,
+		    c.seq,
+		    c.del_yn,
+		    c.reg_user_sn,
+		    c.reg_dt,
+		    c.mdfcn_user_sn,
+		    c.mdfcn_dt,
+		    c.com_cd_eng_nm,
+		    c.com_cd_eng_expln,
+		    t.lvl + 1 AS lvl,
+		    t.path || ' > ' || c.anx_cd AS path
+		  FROM ase_com_cd_b AS c
+		  INNER JOIN comm_tree AS t
+		    ON c.main_cd = t.anx_cd
+		)
+		SELECT
+		  main_cd,
+		  anx_cd,
+		  com_cd_nm,
+		  lvl,
+		  path
+		FROM comm_tree
+		ORDER BY main_cd, lvl, seq
+	</select>
+</mapper>

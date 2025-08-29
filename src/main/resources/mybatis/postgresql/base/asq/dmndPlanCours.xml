@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace: lowerCamelCase (table baseName: dmndPlanCours) -->
+<mapper namespace="dmndPlanCours">
+
+  <!-- ResultMap -->
+  <resultMap id="DmndPlanCoursResultMap"
+    type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanCoursVo">
+    <result property="dmndPlanId" column="dmnd_plan_id"/>
+    <result property="scclSeCd" column="sccl_se_cd"/>
+    <result property="scyrSeCd" column="scyr_se_cd"/>
+    <result property="coursSeCd" column="cours_se_cd"/>
+    <result property="frstRgtrId" column="frst_rgtr_id"/>
+    <result property="frstRegDt" column="frst_reg_dt"/>
+    <result property="lastRgtrId" column="last_rgtr_id"/>
+    <result property="lastRegDt" column="last_reg_dt"/>
+  </resultMap>
+
+  <!-- 단건 조회 (복합키) -->
+  <select id="selectById"
+    parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanCoursVo"
+    resultMap="DmndPlanCoursResultMap">
+    SELECT
+      dmnd_plan_id,
+      sccl_se_cd,
+      scyr_se_cd,
+      cours_se_cd,
+      frst_rgtr_id,
+      frst_reg_dt,
+      last_rgtr_id,
+      last_reg_dt
+    FROM asq_dmnd_plan_cours_d
+    WHERE dmnd_plan_id = #{dmndPlanId}
+      AND sccl_se_cd   = #{scclSeCd}
+      AND scyr_se_cd   = #{scyrSeCd}
+      AND cours_se_cd  = #{coursSeCd}
+  </select>
+
+  <!-- 목록 조회: 요청계획아이디로 조회 -->
+  <select id="selectListByPlanId"
+    parameterType="string"
+    resultMap="DmndPlanCoursResultMap">
+    SELECT
+      dmnd_plan_id,
+      sccl_se_cd,
+      scyr_se_cd,
+      cours_se_cd,
+      frst_rgtr_id,
+      frst_reg_dt,
+      last_rgtr_id,
+      last_reg_dt
+    FROM asq_dmnd_plan_cours_d
+    WHERE dmnd_plan_id = #{dmndPlanId}
+    ORDER BY sccl_se_cd, scyr_se_cd, cours_se_cd
+  </select>
+
+  <!-- 등록: timestamp 컬럼은 DB default(now()) 사용 -->
+  <insert id="insert"
+    parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanCoursVo">
+    INSERT INTO asq_dmnd_plan_cours_d (
+      dmnd_plan_id,
+      sccl_se_cd,
+      scyr_se_cd,
+      cours_se_cd,
+      frst_rgtr_id,
+      frst_reg_dt,
+      last_rgtr_id,
+      last_reg_dt
+    ) VALUES (
+      #{dmndPlanId},
+      #{scclSeCd},
+      #{scyrSeCd},
+      #{coursSeCd},
+      #{frstRgtrId},
+      CURRENT_TIMESTAMP,
+      #{lastRgtrId},
+      CURRENT_TIMESTAMP
+    )
+  </insert>
+
+  <!-- 수정: 보통 복합키는 변경하지 않음. 필요한 경우 if로 허용 -->
+  <update id="update"
+    parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanCoursVo">
+    UPDATE asq_dmnd_plan_cours_d
+    <set>
+      <if test="frstRgtrId != null">frst_rgtr_id = #{frstRgtrId},</if>
+      <if test="lastRgtrId != null">last_rgtr_id = #{lastRgtrId},</if>
+      last_reg_dt = CURRENT_TIMESTAMP
+      <!-- 키 변경이 꼭 필요하면 아래 주석 해제
+      <if test="scclSeCd != null">, sccl_se_cd = #{scclSeCd}</if>
+      <if test="scyrSeCd != null">, scyr_se_cd = #{scyrSeCd}</if>
+      <if test="coursSeCd != null">, cours_se_cd = #{coursSeCd}</if>
+      -->
+    </set>
+    WHERE dmnd_plan_id = #{dmndPlanId}
+      AND sccl_se_cd   = #{scclSeCd}
+      AND scyr_se_cd   = #{scyrSeCd}
+      AND cours_se_cd  = #{coursSeCd}
+  </update>
+
+  <!-- 삭제 (복합키) -->
+  <delete id="delete"
+    parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanCoursVo">
+    DELETE FROM asq_dmnd_plan_cours_d
+    WHERE dmnd_plan_id = #{dmndPlanId}
+      AND sccl_se_cd   = #{scclSeCd}
+      AND scyr_se_cd   = #{scyrSeCd}
+      AND cours_se_cd  = #{coursSeCd}
+  </delete>
+
+  <!-- 일괄 삭제: 계획아이디 기준 -->
+  <delete id="deleteByPlanId" parameterType="string">
+    DELETE FROM asq_dmnd_plan_cours_d
+    WHERE dmnd_plan_id = #{dmndPlanId}
+  </delete>
+
+</mapper>

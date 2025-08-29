@@ -1,0 +1,20 @@
+spring:
+  kafka:
+    producer:
+      bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:172.26.21.163:9092}
+      client-id: ${KAFKA_PRODUCER_CLIENT_ID:local-producer}
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      linger-ms: ${KAFKA_PRODUCER_LINGER_MS:5}
+      properties:
+        enable.idempotence: true
+    consumer:
+      bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:172.26.21.163:9092}
+      group-id: ${KAFKA_CONSUMER_GROUP_ID:local-consumer}
+      enable.auto.commit: false
+      isolation.level: read_committed
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+    listener:
+      concurrency: ${KAFKA_LISTENER_CONCURRENCY:3}

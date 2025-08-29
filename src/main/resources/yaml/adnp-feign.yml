@@ -1,0 +1,25 @@
+spring:
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: ${OPENFEIGN_CLIENT_CONNECTTIMEOUT:5000}   # 연결 시도 타임아웃 (ms)
+            readTimeout: ${OPENFEIGN_CLIENT_READTIMEOUT:10000}        # 응답 대기 시간 (ms)
+            loggerLevel: ${OPENFEIGN_CLIENT_LOGGERLEVEL:basic}         # 로깅 레벨 (개발 시 full, 운영 시 basic 추천)
+            retryer: feign.Retryer$NEVER_RETRY
+feign:
+  # Apache HttpClient 사용을 명시적으로 활성화
+  httpclient:
+    enabled: true                                                                   # Apache HttpClient 사용 활성화 여부
+    max-connections: ${FEIGN_HTTPCLIENT_MAX_CONNECTIONS:10}                         # 커넥션 풀 최대 전체 연결 수
+    max-connections-per-route: ${FEIGN_HTTPCLIENT_MAX_CONNECTIONS_PER_ROUTE:2}      # 특정 라우트(호스트:포트) 당 최대 연결 수
+    connection-timer-repeat: ${FEIGN_HTTPCLIENT_CONNECTION_TIMER_REPEAT:3000}       # 유휴 커넥션 제거 전 대기 시간 (ms)
+    time-to-live: ${FEIGN_HTTPCLIENT_TIME_TO_LIVE:900}                              # 커넥션 유효 시간
+    time-to-live-unit: SECONDS                                                      # 유효 시간 단위
+    connection-timeout: ${FEIGN_HTTPCLIENT_CONNECTION_TIMEOUT:5000}                 # 서버 연결 시도 타임아웃 (ms)
+    connection-request-timeout: ${FEIGN_HTTPCLIENT_CONNECTION_REQUEST_TIMEOUT:5000} # 풀에서 커넥션 대기 시간 (ms)
+
+  proxy-headers:
+    - Authorization
+    - traceparent

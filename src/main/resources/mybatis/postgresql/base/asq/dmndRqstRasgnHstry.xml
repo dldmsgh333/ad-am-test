@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dmndRqstRasgnHstry">
+
+  <resultMap id="DmndRqstRasgnHstryResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndRqstRasgnHstryVo">
+    <id    property="dmndRqstRasgnHstry" column="dmnd_rqst_rasgn_hstry"/>
+    <result property="upDmndRqstSn"        column="up_dmnd_rqst_sn"/>
+    <result property="dmndRqstSn"          column="dmnd_rqst_sn"/>
+    <result property="bfrDmndRqstUserSn"   column="bfr_dmnd_rqst_user_sn"/>
+    <result property="regUserSn"           column="reg_user_sn"/>
+    <result property="regDt"               column="reg_dt"/>
+    <result property="frstRegDt"           column="frst_reg_dt"/>
+    <result property="lastRegDt"           column="last_reg_dt"/>
+    <result property="frstRgtrId"          column="frst_rgtr_id"/>
+    <result property="lastRgtrId"          column="last_rgtr_id"/>
+  </resultMap>
+
+  <!-- 조회 -->
+  <select id="selectById"
+          parameterType="int"
+          resultMap="DmndRqstRasgnHstryResultMap">
+    SELECT *
+      FROM asq_dmnd_rqst_rasgn_hstry_h
+     WHERE dmnd_rqst_rasgn_hstry = #{dmndRqstRasgnHstry}
+  </select>
+
+  <!-- 등록 -->
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndRqstRasgnHstryVo">
+    INSERT INTO asq_dmnd_rqst_rasgn_hstry_h (
+      up_dmnd_rqst_sn,
+      dmnd_rqst_sn,
+      bfr_dmnd_rqst_user_sn,
+      reg_user_sn,
+      reg_dt,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{upDmndRqstSn},
+      #{dmndRqstSn},
+      #{bfrDmndRqstUserSn},
+      #{regUserSn},
+      TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <!-- 수정 -->
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndRqstRasgnHstryVo">
+    UPDATE asq_dmnd_rqst_rasgn_hstry_h
+    <set>
+      up_dmnd_rqst_sn           = #{upDmndRqstSn},
+      dmnd_rqst_sn              = #{dmndRqstSn},
+      bfr_dmnd_rqst_user_sn     = #{bfrDmndRqstUserSn},
+      reg_user_sn               = #{regUserSn},
+      reg_dt                    = TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      last_reg_dt               = CURRENT_TIMESTAMP,
+      last_rgtr_id              = #{lastRgtrId}
+    </set>
+    WHERE dmnd_rqst_rasgn_hstry = #{dmndRqstRasgnHstry}
+  </update>
+
+  <!-- 삭제 -->
+  <delete id="delete"
+          parameterType="int">
+    DELETE FROM asq_dmnd_rqst_rasgn_hstry_h
+     WHERE dmnd_rqst_rasgn_hstry = #{dmndRqstRasgnHstry}
+  </delete>
+
+</mapper>

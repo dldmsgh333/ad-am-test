@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="rvwChckArtcl">
+
+  <resultMap id="RvwChckArtclResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwChckArtclVo">
+    <id     property="rvwChckArtclId" column="rvw_chck_artcl_id"/>
+    <result property="verCnt"          column="ver_cnt"/>
+    <result property="artclUp"         column="artcl_up"/>
+    <result property="artclCn"         column="artcl_cn"/>
+    <result property="regUserSn"       column="reg_user_sn"/>
+    <result property="regDt"           column="reg_dt"/>
+    <result property="mdfcnUserSn"     column="mdfcn_user_sn"/>
+    <result property="mdfcnDt"         column="mdfcn_dt"/>
+    <result property="frstRegDt"       column="frst_reg_dt"/>
+    <result property="lastRegDt"       column="last_reg_dt"/>
+    <result property="frstRgtrId"      column="frst_rgtr_id"/>
+    <result property="lastRgtrId"      column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="String"
+          resultMap="RvwChckArtclResultMap">
+    SELECT *
+      FROM asq_rvw_chck_artcl_d
+     WHERE rvw_chck_artcl_id = #{rvwChckArtclId}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwChckArtclVo">
+    INSERT INTO asq_rvw_chck_artcl_d (
+      rvw_chck_artcl_id,
+      ver_cnt,
+      artcl_up,
+      artcl_cn,
+      reg_user_sn,
+      reg_dt,
+      mdfcn_user_sn,
+      mdfcn_dt,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{rvwChckArtclId},
+      #{verCnt},
+      #{artclUp},
+      #{artclCn},
+      #{regUserSn},
+      TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      #{mdfcnUserSn},
+      TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwChckArtclVo">
+    UPDATE asq_rvw_chck_artcl_d
+    <set>
+      ver_cnt        = #{verCnt},
+      artcl_up       = #{artclUp},
+      artcl_cn       = #{artclCn},
+      reg_user_sn    = #{regUserSn},
+      reg_dt         = TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      mdfcn_user_sn  = #{mdfcnUserSn},
+      mdfcn_dt       = TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      last_reg_dt    = CURRENT_TIMESTAMP,
+      last_rgtr_id   = #{lastRgtrId}
+    </set>
+    WHERE rvw_chck_artcl_id = #{rvwChckArtclId}
+  </update>
+
+  <delete id="delete"
+          parameterType="String">
+    DELETE FROM asq_rvw_chck_artcl_d
+     WHERE rvw_chck_artcl_id = #{rvwChckArtclId}
+  </delete>
+
+</mapper>

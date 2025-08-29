@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="tsppRvwRqstUser">
+
+    <resultMap id="TsppRvwRqstUserResultMap" type="kr.re.kice.adnp.ad.am.base.domain.asi.vo.TsppRvwRqstUserVo">
+        <id     property="userSn"           column="user_sn" />
+        <result property="tsppRvwRqstSn"    column="tspp_rvw_rqst_sn" />
+        <result property="tsppRvwCrtrYn"     column="tspp_rvw_crtr_yn" />
+        <result property="frstRegDt"         column="frst_reg_dt" />
+        <result property="lastRegDt"         column="last_reg_dt" />
+        <result property="frstRgtrId"        column="frst_rgtr_id" />
+        <result property="lastRgtrId"        column="last_rgtr_id" />
+    </resultMap>
+
+    <select id="selectById" parameterType="int" resultMap="TsppRvwRqstUserResultMap">
+        SELECT *
+        FROM asi_tspp_rvw_rqst_user_i
+        WHERE user_sn = #{id}
+    </select>
+
+    <insert id="insert" parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.TsppRvwRqstUserVo">
+        INSERT INTO asi_tspp_rvw_rqst_user_i
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userSn != null">user_sn,</if>
+            <if test="tsppRvwRqstSn != null">tspp_rvw_rqst_sn,</if>
+            <if test="tsppRvwCrtrYn != null">tspp_rvw_crtr_yn,</if>
+            <if test="frstRegDt != null">frst_reg_dt,</if>
+            <if test="lastRegDt != null">last_reg_dt,</if>
+            <if test="frstRgtrId != null">frst_rgtr_id,</if>
+            <if test="lastRgtrId != null">last_rgtr_id,</if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="userSn != null">#{userSn},</if>
+            <if test="tsppRvwRqstSn != null">#{tsppRvwRqstSn},</if>
+            <if test="tsppRvwCrtrYn != null">#{tsppRvwCrtrYn},</if>
+            <if test="frstRegDt != null">#{frstRegDt}::timestamp,</if>
+            <if test="lastRegDt != null">#{lastRegDt}::timestamp,</if>
+            <if test="frstRgtrId != null">#{frstRgtrId},</if>
+            <if test="lastRgtrId != null">#{lastRgtrId},</if>
+        </trim>
+    </insert>
+
+    <update id="update" parameterType="kr.re.kice.adnp.ad.am.base.domain.asi.vo.TsppRvwRqstUserVo">
+        UPDATE asi_tspp_rvw_rqst_user_i
+        <set>
+            <if test="tsppRvwRqstSn != null">tspp_rvw_rqst_sn = #{tsppRvwRqstSn},</if>
+            <if test="tsppRvwCrtrYn != null">tspp_rvw_crtr_yn = #{tsppRvwCrtrYn},</if>
+            <if test="lastRegDt != null">last_reg_dt = #{lastRegDt}::timestamp,</if>
+            <if test="lastRgtrId != null">last_rgtr_id = #{lastRgtrId},</if>
+        </set>
+        WHERE user_sn = #{userSn}
+    </update>
+
+    <delete id="delete" parameterType="int">
+        DELETE FROM asi_tspp_rvw_rqst_user_i
+        WHERE user_sn = #{id}
+    </delete>
+
+</mapper>

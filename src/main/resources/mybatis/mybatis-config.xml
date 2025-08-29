@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+	<settings>
+		<setting name="cacheEnabled" value="false"/>
+		<setting name="lazyLoadingEnabled" value="false"/>
+		<setting name="useColumnLabel" value="true"/> <!-- default value-->
+		<setting name="defaultStatementTimeout" value="25000"/>
+		<setting name="mapUnderscoreToCamelCase" value="true"/>
+		<setting name="localCacheScope" value="STATEMENT"/>
+		<setting name="jdbcTypeForNull" value="VARCHAR"/>
+		<setting name="logImpl" value="SLF4J"/>
+		<setting name="callSettersOnNulls" value="true"/>
+	</settings>
+	
+	<typeAliases>
+		<typeAlias alias="CHashMap" type="kr.re.kice.adnp.ad.am.comm.CHashMap"/>
+	</typeAliases>
+</configuration>

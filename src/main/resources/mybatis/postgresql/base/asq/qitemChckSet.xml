@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="qitemChckSet">
+
+  <resultMap id="QitemChckSetResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.QitemChckSetVo">
+    <id     property="qitemRvwHstrySn" column="qitem_rvw_hstry_sn"/>
+    <result property="rvwChckSetId"     column="rvw_chck_set_id"/>
+    <result property="seq"              column="seq"/>
+    <result property="aprvYn"           column="aprv_yn"/>
+    <result property="chckOpnnCn"       column="chck_opnn_cn"/>
+    <result property="frstRegDt"        column="frst_reg_dt"/>
+    <result property="lastRegDt"        column="last_reg_dt"/>
+    <result property="frstRgtrId"       column="frst_rgtr_id"/>
+    <result property="lastRgtrId"       column="last_rgtr_id"/>
+  </resultMap>
+
+  <!-- 조회 -->
+  <select id="selectById"
+          parameterType="int"
+          resultMap="QitemChckSetResultMap">
+    SELECT *
+      FROM asq_qitem_chck_set_d
+     WHERE qitem_rvw_hstry_sn = #{qitemRvwHstrySn}
+  </select>
+
+  <!-- 등록 -->
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.QitemChckSetVo">
+    INSERT INTO asq_qitem_chck_set_d (
+      rvw_chck_set_id,
+      seq,
+      aprv_yn,
+      chck_opnn_cn,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{rvwChckSetId},
+      #{seq},
+      #{aprvYn},
+      #{chckOpnnCn},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <!-- 수정 -->
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.QitemChckSetVo">
+    UPDATE asq_qitem_chck_set_d
+    <set>
+      rvw_chck_set_id = #{rvwChckSetId},
+      seq             = #{seq},
+      aprv_yn         = #{aprvYn},
+      chck_opnn_cn    = #{chckOpnnCn},
+      last_reg_dt     = CURRENT_TIMESTAMP,
+      last_rgtr_id    = #{lastRgtrId}
+    </set>
+    WHERE qitem_rvw_hstry_sn = #{qitemRvwHstrySn}
+  </update>
+
+  <!-- 삭제 -->
+  <delete id="delete"
+          parameterType="int">
+    DELETE FROM asq_qitem_chck_set_d
+     WHERE qitem_rvw_hstry_sn = #{qitemRvwHstrySn}
+  </delete>
+
+</mapper>

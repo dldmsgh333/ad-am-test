@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="rvwPlanRvwr">
+
+  <resultMap id="RvwPlanRvwrResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwPlanRvwrVo">
+    <id     property="dmndPlanSn"       column="dmnd_plan_sn"/>
+    <id     property="userSn"           column="user_sn"/>
+    <id     property="schlSeCd"         column="schl_se_cd"/>
+    <id     property="sbjctSn"          column="sbjct_sn"/>
+    <id     property="dmndPlanUserSn"   column="dmnd_plan_user_sn"/>
+    <result property="rprsYn"           column="rprs_yn"/>
+    <result property="qitemMdfcnYn"     column="qitem_mdfcn_yn"/>
+    <result property="authrtCd"         column="authrt_cd"/>
+    <result property="frstRegDt"        column="frst_reg_dt"/>
+    <result property="lastRegDt"        column="last_reg_dt"/>
+    <result property="frstRgtrId"       column="frst_rgtr_id"/>
+    <result property="lastRgtrId"       column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwPlanRvwrVo"
+          resultMap="RvwPlanRvwrResultMap">
+    SELECT *
+      FROM asq_rvw_plan_rvwr_d
+     WHERE dmnd_plan_sn         = #{dmndPlanSn}
+       AND user_sn               = #{userSn}
+       AND schl_se_cd            = #{schlSeCd}
+       AND sbjct_sn              = #{sbjctSn}
+       AND dmnd_plan_user_sn     = #{dmndPlanUserSn}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwPlanRvwrVo">
+    INSERT INTO asq_rvw_plan_rvwr_d (
+      dmnd_plan_sn,
+      user_sn,
+      schl_se_cd,
+      sbjct_sn,
+      dmnd_plan_user_sn,
+      rprs_yn,
+      qitem_mdfcn_yn,
+      authrt_cd,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{dmndPlanSn},
+      #{userSn},
+      #{schlSeCd},
+      #{sbjctSn},
+      #{dmndPlanUserSn},
+      #{rprsYn},
+      #{qitemMdfcnYn},
+      #{authrtCd},
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwPlanRvwrVo">
+    UPDATE asq_rvw_plan_rvwr_d
+    <set>
+      rprs_yn           = #{rprsYn},
+      qitem_mdfcn_yn    = #{qitemMdfcnYn},
+      authrt_cd         = #{authrtCd},
+      last_reg_dt       = CURRENT_TIMESTAMP,
+      last_rgtr_id      = #{lastRgtrId}
+    </set>
+    WHERE dmnd_plan_sn         = #{dmndPlanSn}
+      AND user_sn               = #{userSn}
+      AND schl_se_cd            = #{schlSeCd}
+      AND sbjct_sn              = #{sbjctSn}
+      AND dmnd_plan_user_sn     = #{dmndPlanUserSn}
+  </update>
+
+  <delete id="delete"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwPlanRvwrVo">
+    DELETE FROM asq_rvw_plan_rvwr_d
+     WHERE dmnd_plan_sn         = #{dmndPlanSn}
+       AND user_sn               = #{userSn}
+       AND schl_se_cd            = #{schlSeCd}
+       AND sbjct_sn              = #{sbjctSn}
+       AND dmnd_plan_user_sn     = #{dmndPlanUserSn}
+  </delete>
+</mapper>

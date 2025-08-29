@@ -1,0 +1,34 @@
+package kr.re.kice.adnp.ad.am.config.exception;
+
+import java.io.Serializable;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+@ResponseStatus(code = HttpStatus.OK)
+public class BusinessException extends RuntimeException implements Serializable {
+	private static final long serialVersionUID = 1L;
+	String errorCode;
+	String errorMsg;
+
+	public BusinessException(String errorCode, String errorMsg) {
+		this.errorCode = errorCode;
+		this.errorMsg = errorMsg;
+	}
+
+	public String getErrorCode() {
+		return errorCode;
+	}
+
+	public void setErrorCode(String errorCode) {
+		this.errorCode = errorCode;
+	}
+
+	public String getErrorMsg() {
+		return errorMsg;
+	}
+
+	public void setErrorMsg(String errorMsg) {
+		this.errorMsg = errorMsg;
+	}
+}

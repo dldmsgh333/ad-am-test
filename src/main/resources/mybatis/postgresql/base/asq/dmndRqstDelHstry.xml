@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dmndRqstDelHstry">
+
+  <resultMap id="DmndRqstDelHstryResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndRqstDelHstryVo">
+    <id     property="dmndRqstDelHstrySn" column="dmnd_rqst_del_hstry_sn"/>
+    <result property="dmndRqstSn"          column="dmnd_rqst_sn"/>
+    <result property="dataSn"               column="data_sn"/>
+    <result property="seq"                  column="seq"/>
+    <result property="regUserSn"            column="reg_user_sn"/>
+    <result property="regDt"                column="reg_dt"/>
+    <result property="upDmndRqstSn"         column="up_dmnd_rqst_sn"/>
+    <result property="frstRegDt"            column="frst_reg_dt"/>
+    <result property="lastRegDt"            column="last_reg_dt"/>
+    <result property="frstRgtrId"           column="frst_rgtr_id"/>
+    <result property="lastRgtrId"           column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="int"
+          resultMap="DmndRqstDelHstryResultMap">
+    SELECT * 
+      FROM asq_dmnd_rqst_del_hstry_h 
+     WHERE dmnd_rqst_del_hstry_sn = #{dmndRqstDelHstrySn}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndRqstDelHstryVo">
+    INSERT INTO asq_dmnd_rqst_del_hstry_h (
+      dmnd_rqst_sn, data_sn, seq, reg_user_sn, reg_dt,
+      dmnd_rqst_del_hstry_sn, up_dmnd_rqst_sn,
+      frst_reg_dt, last_reg_dt, frst_rgtr_id, last_rgtr_id
+    ) VALUES (
+      #{dmndRqstSn}, #{dataSn}, #{seq}, #{regUserSn}, #{regDt},
+      #{dmndRqstDelHstrySn}, #{upDmndRqstSn},
+      CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, #{frstRgtrId}, #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndRqstDelHstryVo">
+    UPDATE asq_dmnd_rqst_del_hstry_h
+    <set>
+      last_reg_dt   = CURRENT_TIMESTAMP,
+      last_rgtr_id  = #{lastRgtrId},
+      <if test="seq != null">                seq               = #{seq},</if>
+      <if test="regUserSn != null">          reg_user_sn       = #{regUserSn},</if>
+      <if test="regDt != null">              reg_dt            = #{regDt},</if>
+      <if test="upDmndRqstSn != null">       up_dmnd_rqst_sn   = #{upDmndRqstSn},</if>
+    </set>
+    WHERE dmnd_rqst_del_hstry_sn = #{dmndRqstDelHstrySn}
+  </update>
+
+  <delete id="delete" parameterType="int">
+    DELETE FROM asq_dmnd_rqst_del_hstry_h
+     WHERE dmnd_rqst_del_hstry_sn = #{dmndRqstDelHstrySn}
+  </delete>
+
+</mapper>

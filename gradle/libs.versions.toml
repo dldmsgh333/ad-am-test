@@ -1,0 +1,228 @@
+# gradle/libs.versions.toml
+
+[versions]
+java = "17"
+spring-boot = "2.7.18"
+spring-batch = "4.3.10"
+spring-cloud = "2021.0.9"
+#spring-dependency-management = "1.1.5"
+sonarqube = "5.1.0.4882"
+mybatis-spring-boot = "2.3.2"
+spring-boot-admin = "2.7.10"
+egovframe = "4.3.0"
+postgresql = "42.7.3"
+# Spring Boot 2.7.x와 호환되는 springdoc-openapi의 최신 안정 버전
+springdoc-openapi = "1.8.0"
+swagger-annotations = "2.2.20" # springdoc-openapi 1.8.0과 호환되는 버전
+# CI/CD를 위한 Gradle 플러그인 버전
+springdoc-openapi-plugin = "1.9.0"
+loki = "2.0.0"
+prometheus = "1.15.0"
+logback = "1.5.13"
+slf4j = "2.0.16"
+jjwt = "0.12.6"
+# CircuitBreak 
+resilience4j = "1.7.0" # Spring Boot 2.7.x 호환 버전
+
+[libraries]
+# --- Platform/BOMs ---
+spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+spring-cloud-bom = { module = "org.springframework.cloud:spring-cloud-dependencies", version.ref = "spring-cloud" }
+spring-boot-admin-bom = { module = "de.codecentric:spring-boot-admin-dependencies", version.ref = "spring-boot-admin" }
+egovframe-bom = { module = "org.egovframe.boot:org.egovframe.boot.starter.parent", version.ref = "egovframe" }
+
+# --- egovframe ---
+egovframe-cmmn = { module = "org.egovframe.rte:org.egovframe.rte.fdl.cmmn", version.ref = "egovframe" }
+egovframe-mvc = { module = "org.egovframe.rte:org.egovframe.rte.ptl.mvc", version.ref = "egovframe" }
+egovframe-dataaccess = {  module = "org.egovframe.rte:org.egovframe.rte.psl.dataaccess", version.ref = "egovframe" }
+egovframe-logging  = { module = "org.egovframe.rte:org.egovframe.rte.fdl.logging",  version.ref = "egovframe" }
+egovframe-property = { module = "org.egovframe.rte:org.egovframe.rte.fdl.property", version.ref = "egovframe" }
+egovframe-string   = { module = "org.egovframe.rte:org.egovframe.rte.fdl.string",   version.ref = "egovframe" }
+egovframe-batch = { module = "org.egovframe.rte:org.egovframe.rte.bat.core", version.ref = "egovframe" }
+
+# --- CircuitBreak ---
+resilience4j-springboot2   = { module = "io.github.resilience4j:resilience4j-spring-boot2",   version.ref = "resilience4j" }
+resilience4j-circuitbreaker = { module = "io.github.resilience4j:resilience4j-circuitbreaker", version.ref = "resilience4j" }
+
+# --- Cloud & Kubernetes (버전은 spring-cloud-bom에서 관리) ---
+# Spring Cloud Kubernetes는 두 가지 구현체(Fabric8/Client)가 있으므로, client 기반으로 통일
+k8s-client = { module = "org.springframework.cloud:spring-cloud-starter-kubernetes-client" }
+k8s-config = { module = "org.springframework.cloud:spring-cloud-starter-kubernetes-client-config" }
+k8s-loadbalancer = { module = "org.springframework.cloud:spring-cloud-starter-kubernetes-client-loadbalancer" }
+# 필요시 모든 기능을 포함하는 스타터[2]
+k8s-all = { module = "org.springframework.cloud:spring-cloud-starter-kubernetes-all" }
+
+# --- API & Monitoring ---
+springdoc-openapi-ui = { module = "org.springdoc:springdoc-openapi-ui", version.ref = "springdoc-openapi" }
+#springdoc-openapi-webmvc = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc-openapi" }
+# DTO에 @Schema 등을 붙이기 위한 최소한의 의존성
+#swagger-annotations-v3 = { module = "io.swagger.core.v3:swagger-annotations-v3", version.ref = "swagger-annotations" }
+swagger-annotations-jakarta = { module = "io.swagger.core.v3:swagger-annotations-jakarta", version.ref = "swagger-annotations" }
+jakarta-validation = { module = "jakarta.validation:jakarta.validation-api" }
+
+# UI 없이 순수 API 문서(JSON/YAML)만 생성할 경우 사용
+#springdoc-openapi-starter-webmvc-api = { module = "org.springdoc:springdoc-openapi-starter-webmvc-api", version.ref = "springdoc-openapi" }
+# Spring WebFlux를 사용하는 모듈이 있다면 추가
+# springdoc-openapi-starter-webflux-ui = { module = "org.springdoc:springdoc-openapi-starter-webflux-ui", version.ref = "springdoc-openapi" }
+spring-boot-admin-client = { module = "de.codecentric:spring-boot-admin-starter-client" } # 버전은 spring-boot-admin-bom에서 관리
+
+lombok = { module = "org.projectlombok:lombok" } # 버전은 spring-boot-bom에서 관리
+
+# --- Spring Boot Starters (버전은 BOM에서 관리) ---
+spring-boot-web = { module = "org.springframework.boot:spring-boot-starter-web" }
+spring-boot-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+spring-boot-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+spring-boot-starter-security= { module = "org.springframework.boot:spring-boot-starter-security" }
+spring-boot-configuration-processor = { module = "org.springframework.boot:spring-boot-configuration-processor" }
+spring-boot-aop = { module = "org.springframework.boot:spring-boot-starter-aop" }
+
+#spring-boot-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
+
+spring-boot-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring-boot-batch = { module = "org.springframework.boot:spring-boot-starter-batch" }
+spring-batch-test = { module = "org.springframework.batch:spring-batch-test", version.ref = "spring-batch" }
+
+#datasource-micrometer-spring-boot = { module = "net.ttddyy.observation:datasource-micrometer-spring-boot" }
+zipkin-reporter-brave = { module = "io.zipkin.reporter2:zipkin-reporter-brave" }
+spring-cloud-starter-sleuth = { module = "org.springframework.cloud:spring-cloud-starter-sleuth" }
+io-micrometer-prometheus = { module = "io.micrometer:micrometer-registry-prometheus", version.ref = "prometheus" }
+loki-logback-appender = { module = "com.github.loki4j:loki-logback-appender", version.ref = "loki" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+# --- Database ---
+mybatis-starter = { module = "org.mybatis.spring.boot:mybatis-spring-boot-starter", version.ref = "mybatis-spring-boot" }
+mybatis-starter-test = { module = "org.mybatis.spring.boot:mybatis-spring-boot-starter-test", version.ref = "mybatis-spring-boot" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+jackson-datatype-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" }
+
+spring-boot-starter-data-redis = { module = "org.springframework.boot:spring-boot-starter-data-redis" }
+spring-boot-starter-cache = { module = "org.springframework.boot:spring-boot-starter-cache" }
+caffeine = { module = "com.github.ben-manes.caffeine:caffeine" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind" }
+
+spring-cloud-starter-openfeign = { module = "org.springframework.cloud:spring-cloud-starter-openfeign" }
+feign-httpclient = { module = "io.github.openfeign:feign-httpclient" }
+feign-micrometer = { module = "io.github.openfeign:feign-micrometer" }
+feign-core = { module = "io.github.openfeign:feign-core" }
+
+# --- JWT (jjwt) - 버전 직접 관리 ---
+jwt-api = { module = "io.jsonwebtoken:jjwt-api", version.ref = "jjwt" }
+jwt-impl = { module = "io.jsonwebtoken:jjwt-impl", version.ref = "jjwt" }
+jwt-jackson = { module = "io.jsonwebtoken:jjwt-jackson", version.ref = "jjwt" }
+
+# --- Apache Commons - BOM으로 버전 관리 (버전 생략) ---
+commons-lang3 = { module = "org.apache.commons:commons-lang3" }
+commons-pool2 = { module = "org.apache.commons:commons-pool2" }
+
+# --- Google Utils - BOM으로 버전 관리 (버전 생략) ---
+google-guava = { module = "com.google.guava:guava", version = "33.4.6-jre"}
+findbugs-jsr305 = { module = "com.google.code.findbugs:jsr305", version = "3.0.2"}
+#yaml-resource-bundle = { module = "dev.akkinoc.util:yaml-resource-bundle", version = "2.15.0" }
+# --- Others - 버전 직접 관리 ---
+pagehelper = { module = "com.github.pagehelper:pagehelper", version = "6.1.1" }
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+#spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
+sonarqube = { id = "org.sonarqube", version.ref = "sonarqube" }
+# 빌드 시점에 OpenAPI 문서를 생성하기 위한 플러그인
+springdoc-openapi-gradle = { id = "org.springdoc.openapi-gradle-plugin", version.ref = "springdoc-openapi-plugin" }
+
+
+[bundles]
+kubernetes = [
+    "k8s-client",
+    "k8s-config",
+    "k8s-loadbalancer"
+]
+spring-web =[
+    "spring-boot-web",
+    "spring-boot-validation",
+    "spring-boot-starter-security",
+    "spring-boot-configuration-processor"
+]
+
+egovframe-core = [
+  "egovframe-cmmn",
+  "egovframe-logging",
+  "egovframe-property",
+  "egovframe-string"
+]
+egovframe-mvc-set = [
+  "egovframe-cmmn",
+  "egovframe-logging",
+  "egovframe-property",
+  "egovframe-string",
+  "egovframe-dataaccess",
+  "egovframe-mvc"
+]
+egovframe-batch-set = [
+  "egovframe-cmmn",
+  "egovframe-logging",
+  "egovframe-property",
+  "egovframe-string",
+  "egovframe-dataaccess",
+  "egovframe-batch"
+]
+
+mybatis = [
+    "mybatis-starter",
+    "jackson-datatype-jsr310"
+]
+
+jwt-api = ["jwt-api"]
+jwt-runtime = [
+    "jwt-impl",
+    "jwt-jackson"
+]
+apache-commons = [
+    "commons-lang3",
+    "commons-pool2"
+]
+google-utils = ["google-guava", "findbugs-jsr305"]
+
+caching = [
+    "spring-boot-starter-data-redis",
+    "spring-boot-starter-cache",
+    "caffeine",
+    "jackson-databind"
+]
+logging-monitoring = [
+    "spring-boot-actuator",
+    "io-micrometer-prometheus",
+#    "datasource-micrometer-spring-boot",
+    "zipkin-reporter-brave",
+    "spring-cloud-starter-sleuth",
+    "loki-logback-appender",
+    "logback-classic",
+    "slf4j-api"
+]
+swagger = [
+    "springdoc-openapi-ui",
+    "swagger-annotations-jakarta",
+    "jakarta-validation"
+]
+openfeign = [
+    "spring-cloud-starter-openfeign",
+    "feign-core",
+    "feign-httpclient",
+    "feign-micrometer"
+]
+resilience4j = [
+    "resilience4j-springboot2",
+    "resilience4j-circuitbreaker"
+    # "resilience4j-retry",
+    # "resilience4j-bulkhead"
+]
+
+# 핵심 테스트 환경. 대부분의 모듈에서 사용.
+testing-core = ["spring-boot-test"]
+
+# MyBatis 관련 테스트가 필요한 모듈을 위한 확장 테스트 환경
+testing-mybatis = ["spring-boot-test", "mybatis-starter-test"]
+
+#testing = [
+#    "spring-boot-test", "mybatis-starter-test", "junit-jupiter",
+#    "junit-jupiter-api", "junit-jupiter-engine", "junit-jupiter-params",
+#    "mockito-core", "mockito-junit-jupiter"
+#]

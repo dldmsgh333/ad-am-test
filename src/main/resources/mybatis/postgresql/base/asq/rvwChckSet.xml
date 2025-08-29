@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+           "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="rvwChckSet">
+
+  <resultMap id="RvwChckSetResultMap"
+             type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwChckSetVo">
+    <id     property="rvwChckSetId" column="rvw_chck_set_id"/>
+    <result property="dmndPlanSn"    column="dmnd_plan_sn"/>
+    <result property="chckSetSeCd"   column="chck_set_se_cd"/>
+    <result property="expln"         column="expln"/>
+    <result property="regDt"         column="reg_dt"/>
+    <result property="frstRegDt"     column="frst_reg_dt"/>
+    <result property="lastRegDt"     column="last_reg_dt"/>
+    <result property="frstRgtrId"    column="frst_rgtr_id"/>
+    <result property="lastRgtrId"    column="last_rgtr_id"/>
+  </resultMap>
+
+  <select id="selectById"
+          parameterType="String"
+          resultMap="RvwChckSetResultMap">
+    SELECT *
+      FROM asq_rvw_chck_set_d
+     WHERE rvw_chck_set_id = #{rvwChckSetId}
+  </select>
+
+  <insert id="insert"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwChckSetVo">
+    INSERT INTO asq_rvw_chck_set_d (
+      rvw_chck_set_id,
+      dmnd_plan_sn,
+      chck_set_se_cd,
+      expln,
+      reg_dt,
+      frst_reg_dt,
+      last_reg_dt,
+      frst_rgtr_id,
+      last_rgtr_id
+    ) VALUES (
+      #{rvwChckSetId},
+      #{dmndPlanSn},
+      #{chckSetSeCd},
+      #{expln},
+      TO_CHAR(CURRENT_TIMESTAMP, 'YYYYMMDDHH24MISS'),
+      CURRENT_TIMESTAMP,
+      CURRENT_TIMESTAMP,
+      #{frstRgtrId},
+      #{lastRgtrId}
+    )
+  </insert>
+
+  <update id="update"
+          parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.RvwChckSetVo">
+    UPDATE asq_rvw_chck_set_d
+    <set>
+      dmnd_plan_sn    = #{dmndPlanSn},
+      chck_set_se_cd  = #{chckSetSeCd},
+      expln           = #{expln},
+      last_reg_dt     = CURRENT_TIMESTAMP,
+      last_rgtr_id    = #{lastRgtrId}
+    </set>
+    WHERE rvw_chck_set_id = #{rvwChckSetId}
+  </update>
+
+  <delete id="delete"
+          parameterType="String">
+    DELETE FROM asq_rvw_chck_set_d
+     WHERE rvw_chck_set_id = #{rvwChckSetId}
+  </delete>
+
+</mapper>

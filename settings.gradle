@@ -1,0 +1,14 @@
+pluginManagement {
+    repositories {
+        maven {
+            url = uri("${NEXUS_URL}")
+            credentials {
+                username = "${NEXUS_USER}"
+                password = "${NEXUS_USER_PIN}"
+                logger.lifecycle("maven ==> [${username}] [${password}] ")
+            }
+            allowInsecureProtocol = true
+        }
+    }
+}
+rootProject.name = 'ad-am-test-bank'

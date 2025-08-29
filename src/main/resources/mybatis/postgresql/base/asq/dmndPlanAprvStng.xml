@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="dmndPlanAprvStng">
+
+  <resultMap id="DmndPlanAprvStngResultMap"
+      type="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanAprvStngVo">
+    <result property="dmndPlanId" column="dmnd_plan_id"/>
+    <result property="userGroupId" column="user_group_id"/>
+    <result property="fileUldYn" column="file_uld_yn"/>
+    <result property="chckSetYn" column="chck_set_yn"/>
+    <result property="rvwChckSetId" column="rvw_chck_set_id"/>
+    <result property="frstRgtrId" column="frst_rgtr_id"/>
+    <result property="frstRegDt" column="frst_reg_dt"/>
+    <result property="lastRgtrId" column="last_rgtr_id"/>
+    <result property="lastRegDt" column="last_reg_dt"/>
+  </resultMap>
+
+  <!-- 복합키 조회: (dmnd_plan_id, user_group_id) -->
+  <select id="selectByPk"
+      parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanAprvStngVo"
+      resultMap="DmndPlanAprvStngResultMap">
+    SELECT dmnd_plan_id, user_group_id, file_uld_yn, chck_set_yn, rvw_chck_set_id,
+           frst_rgtr_id, frst_reg_dt, last_rgtr_id, last_reg_dt
+      FROM asq_dmnd_plan_aprv_stng_b
+     WHERE dmnd_plan_id = #{dmndPlanId}
+       AND user_group_id = #{userGroupId}
+  </select>
+
+  <!-- 계획아이디 기준 목록 -->
+  <select id="selectListByPlanId" parameterType="string"
+      resultMap="DmndPlanAprvStngResultMap">
+    SELECT dmnd_plan_id, user_group_id, file_uld_yn, chck_set_yn, rvw_chck_set_id,
+           frst_rgtr_id, frst_reg_dt, last_rgtr_id, last_reg_dt
+      FROM asq_dmnd_plan_aprv_stng_b
+     WHERE dmnd_plan_id = #{dmndPlanId}
+     ORDER BY user_group_id
+  </select>
+
+  <!-- 등록 -->
+  <insert id="insert"
+      parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanAprvStngVo">
+    INSERT INTO asq_dmnd_plan_aprv_stng_b (
+      dmnd_plan_id, user_group_id, file_uld_yn, chck_set_yn, rvw_chck_set_id,
+      frst_rgtr_id, frst_reg_dt, last_rgtr_id, last_reg_dt
+    ) VALUES (
+      #{dmndPlanId}, #{userGroupId}, #{fileUldYn}, #{chckSetYn}, #{rvwChckSetId},
+      COALESCE(#{frstRgtrId}, 'SYSTEM'),
+      NOW(),
+      COALESCE(#{lastRgtrId}, 'SYSTEM'),
+      NOW()
+    )
+  </insert>
+  
+  <insert id="batchInsert" parameterType="java.util.List">
+    INSERT INTO asq_dmnd_plan_aprv_stng_b (
+      dmnd_plan_id, user_group_id, file_uld_yn, chck_set_yn, rvw_chck_set_id,
+      frst_rgtr_id, frst_reg_dt, last_rgtr_id, last_reg_dt
+    ) VALUES
+    <foreach collection="list" item="item" separator=",">
+    (
+      #{item.dmndPlanId}, #{item.userGroupId}, #{item.fileUldYn}, #{item.chckSetYn}, #{item.rvwChckSetId},
+      COALESCE(#{item.frstRgtrId}, 'SYSTEM'),
+      NOW(),
+      COALESCE(#{item.lastRgtrId}, 'SYSTEM'),
+      NOW()
+    )
+    </foreach>
+  </insert>
+
+  <!-- 수정: 키는 그대로, 변경 컬럼만 갱신 -->
+  <update id="update"
+      parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanAprvStngVo">
+    UPDATE asq_dmnd_plan_aprv_stng_b
+       SET
+         <if test="fileUldYn != null">file_uld_yn = #{fileUldYn},</if>
+         <if test="chckSetYn != null">chck_set_yn = #{chckSetYn},</if>
+         <if test="rvwChckSetId != null">rvw_chck_set_id = #{rvwChckSetId},</if>
+         <if test="frstRgtrId != null">frst_rgtr_id = #{frstRgtrId},</if>
+         <if test="lastRgtrId != null">last_rgtr_id = #{lastRgtrId},</if>
+         last_reg_dt = CURRENT_TIMESTAMP
+     WHERE dmnd_plan_id = #{dmndPlanId}
+       AND user_group_id = #{userGroupId}
+  </update>
+
+  <!-- 복합키 삭제 -->
+  <delete id="deleteByPk"
+      parameterType="kr.re.kice.adnp.ad.am.base.domain.asq.vo.DmndPlanAprvStngVo">
+    DELETE FROM asq_dmnd_plan_aprv_stng_b
+     WHERE dmnd_plan_id = #{dmndPlanId}
+       AND user_group_id = #{userGroupId}
+  </delete>
+
+  <!-- 계획아이디 기준 일괄 삭제 -->
+  <delete id="deleteByPlanId" parameterType="string">
+    DELETE FROM asq_dmnd_plan_aprv_stng_b
+     WHERE dmnd_plan_id = #{dmndPlanId}
+  </delete>
+
+</mapper>

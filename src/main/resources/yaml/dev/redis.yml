@@ -1,0 +1,20 @@
+spring:
+  redis:
+    host: ${REDIS_HOST:172.26.21.138}                       # Redis 서버 주소
+    port: ${REDIS_PORT:6379}                            # Redis 서버 포트
+   #username: ${REDIS_USERNAME:default}                # 비밀번호(없으면 생략)
+    password: ${REDIS_PASSWORD:kice-dev-redis}                # 비밀번호(없으면 생략)
+    timeout: ${REDIS_TIMEOUT:2000}                      # 커넥션 타임아웃(ms)
+    database: ${REDIS_DATABASE:0}                       # 사용할 DB 인덱스(기본값 0)
+    lettuce:                                                                 # lettuce 클라이언트 설정(선택)
+      pool:
+        max-active: ${REDIS_LETTUCE_POOL_MAXACTIVE:8}   # 최대 활성 커넥션
+        max-idle: ${REDIS_LETTUCE_POOL_MAXIDLE:8}       # 최대 유휴 커넥션
+        min-idle: ${REDIS_LETTUCE_POOL_MINIDLE:0}       # 최소 유휴 커넥션
+        max-wait: ${REDIS_LETTUCE_POOL_MAXWAIT:-1ms}    # 커넥션 대기 시간(기본값: 무한대)
+    listener-task-pool:
+      core-pool-size: ${REDIS_LISTENER_TASKPOOL_COREPOOLSIZE:1} # 최소 스레드 수
+      max-pool-size: ${REDIS_LISTENER_TASKPOOL_MAXPOOLSIZE:5}   # 최대 스레드 수
+      keep-alive-seconds: ${REDIS_LISTENER_TASKPOOL_KEEPALIVESECONDS:60}
+      queue-capacity: ${REDIS_LISTENER_TASKPOOL_QUEUECAPACITY:20} # 작업 대기 큐 크기
+      thread-name-prefix: "redis-topic-" # 스레드 이름 접두사
